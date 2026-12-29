@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAGAKERJA — Cari Kerja Aman, Terlindungi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --ink: #0f172a;
+  --ink2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #1d4ed8;
+  --brand2: #2563eb;
+  --brand-soft: #eff6ff;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg: 0 10px 30px rgba(15,23,42,.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font-family: inherit; }
+
+/* ============ LOGO IMAGE ============ */
+.logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(15,23,42,.1);
+  flex-shrink: 0;
+}
+.logo-img-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 4px 14px rgba(15,23,42,.12);
+  flex-shrink: 0;
+}
+.logo-img-xl {
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  object-fit: contain;
+  background: #fff;
+  padding: 7px;
+  box-shadow: 0 6px 20px rgba(15,23,42,.15);
+  flex-shrink: 0;
+}
+
+/* ============ TOP NAV ============ */
+.nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -.4px;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.nav-search {
+  flex: 1;
+  max-width: 460px;
+  position: relative;
+}
+.nav-search input {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0 14px 0 40px;
+  font-size: 14px;
+  background: var(--bg);
+  transition: all .15s;
+}
+.nav-search input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.nav-search svg {
+  position: absolute; left: 13px; top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.nav-link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link:hover { color: var(--ink); background: var(--bg); }
+.nav-link.active { color: var(--brand); background: var(--brand-soft); }
+.nav-link .badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.nav-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ============ LAYOUT ============ */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: none;
+}
+.page.active { display: block; }
+
+/* ============ HERO ============ */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 100%);
+  border-radius: 20px;
+  padding: 40px 36px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,197,94,.35), transparent 70%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 30%;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.3), transparent 70%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero h1 span { color: #86efac; }
+.hero p {
+  font-size: 15px;
+  opacity: .9;
+  margin-bottom: 22px;
+  max-width: 560px;
+}
+.hero-search {
+  display: flex;
+  gap: 8px;
+  background: #fff;
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  max-width: 620px;
+}
+.hero-search input {
+  flex: 1;
+  border: none;
+  padding: 0 14px;
+  font-size: 14px;
+  height: 44px;
+  background: transparent;
+}
+.hero-search input:focus { outline: none; }
+.hero-search button {
+  background: var(--brand);
+  color: #fff;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  height: 44px;
+  transition: all .15s;
+}
+.hero-search button:hover { background: #1e40af; }
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.hero-stat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+}
+.hero-stat span {
+  font-size: 12px;
+  opacity: .8;
+}
+
+/* ============ SECTION HEAD ============ */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+.section-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.link-btn {
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.link-btn:hover { text-decoration: underline; }
+
+/* ============ CATEGORIES ============ */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.cat-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all .15s;
+  cursor: pointer;
+  text-align: left;
+}
+.cat-card:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.cat-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px;
+  background: var(--brand-soft);
+}
+.cat-card strong { font-size: 13px; font-weight: 700; }
+.cat-card span { font-size: 11px; color: var(--muted); }
+
+/* ============ JOB LIST ============ */
+.job-list { display: flex; flex-direction: column; gap: 12px; }
+.job-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  transition: all .15s;
+  cursor: pointer;
+  position: relative;
+}
+.job-card:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.job-logo {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.job-main { flex: 1; min-width: 0; }
+.job-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.job-company {
+  font-size: 13px;
+  color: var(--ink2);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.job-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink2);
+}
+.job-tag.salary { background: var(--green-soft); color: var(--green); }
+.job-tag.remote { background: var(--violet-soft); color: var(--violet); }
+.job-tag.urgent { background: var(--red-soft); color: var(--red); }
+.job-snippet {
+  font-size: 12px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.job-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.job-posted { font-size: 11px; color: var(--muted); }
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.risk-badge.low { background: var(--green-soft); color: var(--green); }
+.risk-badge.medium { background: var(--amber-soft); color: var(--amber); }
+.risk-badge.high { background: var(--red-soft); color: var(--red); }
+.risk-badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.risk-badge.high .dot { animation: pulse 1.5s infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+/* ============ FILTER BAR ============ */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-chip {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  color: var(--ink2);
+  transition: all .15s;
+}
+.filter-chip:hover { border-color: var(--brand); color: var(--brand); }
+.filter-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.filter-select {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--ink2);
+}
+.filter-select:focus { outline: none; border-color: var(--brand); }
+
+/* ============ TWO COLUMN ============ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+/* ============ SIDEBAR WIDGET ============ */
+.widget {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.widget h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.widget p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.widget .stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+.widget .stat-row:last-child { border-bottom: none; }
+.widget .stat-row strong { font-weight: 700; }
+
+/* ============ SCAN CARD ============ */
+.scan-card {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.scan-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,197,94,.4), transparent 70%);
+}
+.scan-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  position: relative;
+}
+.scan-card p {
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 14px;
+  position: relative;
+}
+.scan-card button {
+  background: #fff;
+  color: var(--brand);
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 13px;
+  width: 100%;
+  position: relative;
+  transition: all .15s;
+}
+.scan-card button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.6);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 760px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  animation: modalIn .25s ease;
+  overflow: hidden;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.modal-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  color: var(--muted);
+  font-size: 20px;
+  transition: all .15s;
+}
+.modal-close:hover { background: var(--bg); color: var(--ink); }
+.modal-body { padding: 24px; max-height: 60vh; overflow-y: auto; }
+.modal-foot {
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  background: var(--bg);
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover { background: #1e40af; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(29,78,216,.3); }
+.btn-outline {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  color: var(--ink2);
+}
+.btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #047857; }
+.btn-sm { padding: 8px 14px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ============ SCAN RESULT ============ */
+.scan-result {
+  margin-top: 18px;
+  display: none;
+}
+.scan-result.active { display: block; animation: fadeUp .3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.risk-hero {
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+  border: 2px solid;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.risk-hero.low { border-color: var(--green); background: var(--green-soft); }
+.risk-hero.medium { border-color: var(--amber); background: var(--amber-soft); }
+.risk-hero.high { border-color: var(--red); background: var(--red-soft); }
+.risk-score-big {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.risk-hero.low .risk-score-big { color: var(--green); }
+.risk-hero.medium .risk-score-big { color: var(--amber); }
+.risk-hero.high .risk-score-big { color: var(--red); }
+.risk-score-big small { font-size: 22px; opacity: .5; }
+.risk-level-label {
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 6px;
+  letter-spacing: .5px;
+}
+.risk-hero.low .risk-level-label { color: var(--green); }
+.risk-hero.medium .risk-level-label { color: var(--amber); }
+.risk-hero.high .risk-level-label { color: var(--red); }
+.risk-desc-text {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-top: 8px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.risk-meter {
+  height: 8px;
+  background: rgba(15,23,42,.1);
+  border-radius: 4px;
+  margin: 16px auto 0;
+  max-width: 360px;
+  overflow: hidden;
+}
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .8s cubic-bezier(.4,0,.2,1);
+}
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.breakdown-item {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.breakdown-item .label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.breakdown-item .value {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.breakdown-item .bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.breakdown-item .bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width .8s ease;
+}
+
+/* ============ SIGNAL LIST ============ */
+.signal-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.signal-item {
+  background: var(--bg);
+  border-left: 3px solid;
+  border-radius: 8px;
+  padding: 11px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.signal-item.danger { border-color: var(--red); }
+.signal-item.warning { border-color: var(--amber); }
+.signal-item.info { border-color: var(--brand); }
+.signal-item .sig-icon { font-size: 16px; flex-shrink: 0; }
+.signal-item strong { display: block; font-size: 13px; margin-bottom: 1px; }
+.signal-item span { font-size: 12px; color: var(--muted); }
+
+/* ============ KG NODES ============ */
+.kg-nodes { display: flex; flex-wrap: wrap; gap: 8px; }
+.kg-node {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.kg-node .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.kg-node.verified .dot { background: var(--green); }
+.kg-node.unknown .dot { background: var(--amber); }
+.kg-node.suspicious .dot { background: var(--red); }
+.kg-node strong { font-weight: 700; }
+.kg-node small { display: block; font-size: 10px; color: var(--muted); }
+
+/* ============ REC LIST ============ */
+.rec-item {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.rec-num {
+  width: 24px; height: 24px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 720px) {
+  .nav-inner { gap: 12px; padding: 0 14px; }
+  .nav-search { display: none; }
+  .nav-links .nav-link span { display: none; }
+  .hero { padding: 28px 20px; }
+  .hero h1 { font-size: 26px; }
+  .hero-search { flex-direction: column; }
+  .hero-search button { width: 100%; }
+  .job-card { padding: 14px; gap: 12px; }
+  .job-logo { width: 44px; height: 44px; font-size: 15px; }
+  .job-side { flex-direction: row; align-items: center; width: 100%; margin-top: 8px; }
+  .job-card { flex-wrap: wrap; }
+  .breakdown-grid { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .page { padding: 16px 14px 60px; }
+  .modal-overlay { padding: 20px 10px; }
+  .modal-body { max-height: 50vh; }
+}
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============ EMPTY STATE ============ */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+.empty .icon { font-size: 40px; margin-bottom: 10px; }
+.empty strong { display: block; color: var(--ink2); margin-bottom: 4px; }
+.empty span { font-size: 13px; }
+
+/* ============ FOOTER ============ */
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer strong { color: var(--ink); }
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ===== TEMA BARU ===== */
+:root{--bg:#f3f5fc;--ink:#0a1440;--ink2:#2c3766;--muted:#626c94;--line:#e1e5f3;--brand:#2f55f5;--brand2:#2f55f5;--brand-soft:#eaeeff;--navy:#08103a;--mint:#4ff0ac;--radius:18px;--shadow-lg:0 18px 40px -18px rgba(20,35,110,.35)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.nav{background:rgba(255,255,255,.85);backdrop-filter:blur(16px)}
+.nav-inner{height:72px;gap:18px}
+.brand{font-size:20px}.brand small{text-transform:none;font-size:11px}
+.nav-search{max-width:300px}.nav-search input{border-radius:99px}
+.nav-link{border-radius:99px;font-size:13px;padding:9px 13px}
+.nav-link.active{background:var(--navy);color:#fff}
+.nav-avatar{background:var(--brand);margin-left:8px}
+@media(min-width:721px){.nav-link .ic{display:none}}
+.page{padding-top:20px}
+.hero{background:var(--navy);border-radius:32px;padding:64px 52px;margin-bottom:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;isolation:isolate}
+.hero::before{top:-200px;right:-120px;width:640px;height:640px;background:radial-gradient(circle,rgba(47,85,245,.75),transparent 68%);z-index:-1}
+.hero::after{left:-120px;bottom:-220px;width:480px;height:480px;background:radial-gradient(circle,rgba(79,240,172,.22),transparent 68%);z-index:-1}
+.hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin-bottom:18px}
+.hero h1 span{color:var(--mint)}
+.hero p{font-size:16px;line-height:1.7;color:#c5cdf5;opacity:1}
+.hero-search{border-radius:99px;padding:7px}.hero-search input{min-width:0;padding-left:20px}
+.hero-search button{border-radius:99px;background:var(--brand)}
+.hero-stats{gap:36px;margin-top:34px}.hero-stat strong{font-size:30px;color:var(--mint)}
+.demo{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 40px 70px -25px #000;position:relative;overflow:hidden}
+.demo::after{content:'';position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(transparent,rgba(47,85,245,.22));border-bottom:2px solid var(--brand);transform:translateY(-80px);animation:scan 2.4s .4s ease-in-out 2;pointer-events:none}
+@keyframes scan{to{transform:translateY(520px)}}
+.demo-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.demo-ad{font-size:14px;line-height:2.1;background:var(--bg);border-radius:14px;padding:14px 16px}
+.demo mark{background:#ffe1e4;color:#b4121f;padding:2px 6px;border-radius:6px;font-weight:700}
+.demo-score{display:flex;align-items:center;gap:14px;margin:16px 0}
+.ring{width:76px;height:76px;border-radius:50%;background:conic-gradient(#e5293e 81%,#ffe1e4 0);display:grid;place-items:center;flex-shrink:0}
+.ring b{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px}
+.demo-score small{display:block;color:var(--muted)}.demo .btn{width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;margin-bottom:44px}
+.steps div{padding:24px 28px;border-left:1px solid var(--line)}.steps div:first-child{border:0}
+.steps b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);margin-bottom:10px}
+.steps strong{display:block;font-size:16px}.steps span{font-size:13px;color:var(--muted)}
+.section-head h2{font-size:26px;letter-spacing:-.03em}
+.cat-grid{gap:14px;margin-bottom:44px}
+#catGrid{grid-template-columns:repeat(4,1fr)}
+#eduGrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cat-card{padding:20px}.cat-icon{width:46px;height:46px;border-radius:14px;font-size:22px}
+.cat-card strong{font-size:14px}
+#eduGrid .cat-card:hover{transform:none}
+.job-card{padding:22px;border-radius:22px}
+.job-logo{border-radius:16px}.job-title{font-size:16px}
+.job-tag,.filter-chip{border-radius:99px}.job-tag{padding:5px 11px}
+.filter-chip{padding:9px 17px}.filter-chip.active{background:var(--navy);border-color:var(--navy)}
+.widget{padding:22px;border-radius:22px}
+.scan-card{background:var(--navy);border-radius:22px;padding:26px}.scan-card h3{font-size:19px}
+.scan-card button{background:var(--mint);color:var(--navy);border-radius:99px;padding:12px}
+.btn{border-radius:99px}
+.modal,.risk-hero{border-radius:26px}
+textarea:focus{outline:none;border-color:var(--brand)!important;background:#fff!important}
+.cta{max-width:1240px;margin:0 auto 60px;background:var(--brand);color:#fff;border-radius:28px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:28px;letter-spacing:-.03em}.cta .btn{background:#fff;color:var(--navy)}
+.footer{background:var(--navy);color:#aab3e0;border:0;padding:44px 20px;line-height:1.9}.footer strong{color:#fff;font-size:18px}
+@media(max-width:960px){.hero{grid-template-columns:1fr}#catGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+.nav{backdrop-filter:none;background:#fff}
+.nav-links{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:300}
+.nav-links .nav-link{flex-direction:column;gap:2px;font-size:10px;padding:6px 9px;border-radius:14px;position:relative}
+.nav-links .nav-link span{display:inline}.nav-link .badge{position:absolute;top:0;right:4px}
+.nav-avatar{display:none}
+.hero{padding:32px 20px;border-radius:24px}.hero-search{border-radius:20px}
+.steps{grid-template-columns:1fr}.steps div{border-left:0;border-top:1px solid var(--line)}
+.cta{margin:0 14px 40px;padding:28px 22px}
+.footer{padding-bottom:110px}.toast{bottom:88px;width:max-content;max-width:92vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.demo::after{display:none}}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.cat-icon .ico,.empty .icon .ico{width:24px;height:24px}.nav-link .ico{width:21px;height:21px}
+.acct{background:var(--brand);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;font-size:13px;white-space:nowrap}
+.nav-links+.acct{flex:none}
+.blockbar{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff0f1;border:1px solid #ffc9ce;color:#a50f1d;padding:14px 20px;border-radius:18px;margin-bottom:32px;font-size:14px}
+.blockbar u{margin-left:auto;font-weight:700;white-space:nowrap}
+.job-card.blocked{background:#fff7f7;border:1.5px solid #f3a5ac}
+.stamp{background:#b4121f;color:#fff;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+.ban{background:#b4121f;color:#fff;border-radius:16px;padding:16px;margin-bottom:18px;font-size:13px;line-height:1.7}
+.f{display:block;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font:inherit;font-size:14px;background:#fff}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.roles label{border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:13px;font-weight:700;cursor:pointer}
+.roles label:has(:checked){border-color:var(--brand);background:var(--brand-soft)}
+@media(max-width:720px){.nav-inner{justify-content:space-between}.blockbar u{display:none}}
+.track{display:flex;list-style:none;margin:16px 0;counter-reset:t}
+.track li{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative;counter-increment:t}
+.track li::before{content:counter(t);display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--line);font-weight:700;position:relative;z-index:1}
+.track li+li::after{content:'';position:absolute;top:13px;right:50%;width:100%;height:3px;background:var(--line)}
+.track li.done::before{content:'✓';background:var(--brand);color:#fff}.track li.done::after,.track li.now::after{background:var(--brand)}
+.track li.now{color:var(--ink);font-weight:700}.track li.now::before{background:#fff;border:3px solid var(--brand)}
+.track li.no::before{content:'✕';background:#b4121f;border-color:#b4121f;color:#fff}
+.log{font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px}
+@media(max-width:720px){.track{flex-direction:column;gap:10px}.track li{display:flex;gap:10px;align-items:center;text-align:left;font-size:13px}.track li::before{margin:0;flex:none}.track li+li::after{display:none}}
+.up{display:block;border:2px dashed #b9c2ea;border-radius:16px;padding:16px;margin-bottom:12px;text-align:center;font-size:13px;font-weight:700;background:var(--brand-soft);cursor:pointer}
+.up input{display:block;margin:8px auto 0;max-width:100%;font-weight:400}
+.proc{list-style:none}.proc li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--muted);font-size:13px}
+.proc li::before{content:'';width:20px;height:20px;border-radius:50%;border:3px solid var(--line);flex:none}
+.proc li.run{color:var(--ink);font-weight:700}.proc li.run::before{border-top-color:var(--brand);animation:spin .7s linear infinite}
+.proc li.ok::before{content:'✓';border:0;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.banner{background:var(--navy);color:#fff;border-radius:28px;padding:40px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background-image:radial-gradient(circle at 90% 0,rgba(47,85,245,.8),transparent 55%)}
+.banner h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.035em;line-height:1.15;max-width:620px}.banner p{color:#c5cdf5;margin-top:10px;max-width:540px}
+.banner .btn{background:var(--mint);color:var(--navy)}
+#eduGrid.lib{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.topics{display:flex;flex-direction:column;gap:6px}
+.topics button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:16px;font-weight:700;font-size:13px;color:var(--ink2)}
+.topics button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:var(--shadow-lg)}
+.topics .ico{width:22px;height:22px}
+.reader{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px}
+.reader>.ico{width:64px;height:64px;padding:16px;border-radius:20px;background:var(--brand);color:#fff}
+.reader h3{font-size:28px;letter-spacing:-.03em;margin:18px 0 16px}
+.checks{list-style:none;margin-bottom:22px}.checks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.checks li::before{content:'✓';color:var(--brand);font-weight:800}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.kinds label{border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:12px;font-weight:700;cursor:pointer}
+.kinds label:has(:checked){border-color:var(--brand);background:var(--brand-soft)}
+.hot{display:block;padding:14px;border-radius:14px;background:var(--bg);margin-bottom:8px;color:var(--ink);text-decoration:none;font-size:13px}.hot b{display:block;color:var(--brand);font-size:15px}
+@media(max-width:820px){#eduGrid.lib{grid-template-columns:1fr}.topics{flex-direction:row;overflow-x:auto}.topics button{flex:none}.reader,.banner{padding:24px}}
+.mag{padding:48px;flex-wrap:nowrap;gap:40px}.mag .btn{margin:22px 6px 0 0}.mag .ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.paper{background:#fff;color:var(--ink);width:340px;flex:none;border-radius:8px;padding:26px;transform:rotate(3deg);box-shadow:0 30px 50px -15px #000;font-size:13px}
+.paper p{color:var(--ink);margin-top:14px}.paper mark{background:#ffd9de;border-bottom:2px solid #e5293e}.paper em{display:block;text-align:right;color:#c3142a;font-weight:800;transform:rotate(-3deg)}
+#eduGrid.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.bento button{background:var(--c);color:#fff;border-radius:24px;padding:22px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden;transition:transform .2s}
+.bento button:hover{transform:translateY(-4px)}.bento button:nth-child(1),.bento button:nth-child(6),.bento button:nth-child(8){grid-column:span 2}
+.bento strong{font-size:19px;line-height:1.25;letter-spacing:-.02em}.bento small{opacity:.85}
+.bento .art{position:absolute;right:-14px;top:-14px;opacity:.22}.bento .art .ico{width:130px;height:130px;stroke-width:1.2}
+.quiz{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;text-align:center}.quiz h3{font-size:26px}.quiz>p{color:var(--muted);margin-bottom:14px}
+.bubble{max-width:520px;margin:18px auto;background:#e7fbdc;border-radius:20px 20px 20px 4px;padding:18px;text-align:left;font-size:16px}
+.quiz .yes,.quiz .nope{margin-bottom:14px}.yes{color:#067a50}.nope{color:#b4121f}
+@media(max-width:820px){.mag{flex-wrap:wrap;padding:28px 22px}.paper{width:100%}#eduGrid.bento{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.bento button{padding:16px}.bento strong{font-size:15px}.quiz{padding:24px 16px}}
+.toast:not(.show){visibility:hidden}
+/* ===== BERANDA ===== */
+.hero{background:linear-gradient(150deg,#e6ebff,#f6f7ff 55%,#e4fbf0);color:var(--ink);padding:72px 56px;border:1px solid var(--line)}
+.hero::before,.hero::after{display:none}
+.hero h1{font-size:clamp(36px,5vw,62px)}.hero h1 span{color:var(--brand)}.hero p{color:var(--ink2)}
+.hero-search{box-shadow:var(--shadow-lg)}.hero-search input{font-size:15px}
+.popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:12px;color:var(--muted)}
+.popular button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12px;font-weight:600;color:var(--ink2)}
+.hero-stats{border-top:1px solid #d5dbf3;padding-top:22px;margin-top:28px}.hero-stat strong{color:var(--ink)}
+.demo{transform:rotate(2deg);box-shadow:0 40px 60px -30px rgba(20,35,110,.45)}
+.steps{background:var(--navy);color:#fff;border:0;padding:8px}.steps div{border-color:rgba(255,255,255,.15)}
+.steps b{background:var(--mint);color:var(--navy)}.steps span{color:#aab3e0}
+#page-home #catGrid{grid-template-columns:repeat(8,1fr);gap:10px}
+#catGrid .cat-card{align-items:center;text-align:center;background:transparent;border:0;padding:8px 2px}
+#catGrid .cat-icon{width:68px;height:68px;border-radius:50%;background:#fff!important;box-shadow:var(--shadow-lg)}
+#catGrid strong{font-size:12px}
+#page-home .two-col{display:block}#page-home aside{display:none}
+#homeJobList{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#homeJobList .job-card{flex-wrap:wrap;align-content:flex-start;transform:none}
+#homeJobList .job-card:nth-child(n+7){display:none}
+#homeJobList .job-main{flex-basis:calc(100% - 68px)}
+#homeJobList .job-side{width:100%;flex-direction:row;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.more{display:block;margin:24px auto 0}
+@media(max-width:960px){#homeJobList{grid-template-columns:1fr 1fr}#page-home #catGrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){.hero{padding:32px 20px}#homeJobList{grid-template-columns:1fr}.demo{transform:none}.hero-stats{gap:18px}.hero-stat strong{font-size:22px}#catGrid .cat-icon{width:56px;height:56px}}
+.acct{display:flex;align-items:center;gap:9px}.acct.in{background:#fff;color:var(--ink);border:1px solid var(--line);padding:5px 14px 5px 5px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.menu{position:fixed;top:78px;right:max(16px,calc((100vw - 1240px)/2));width:270px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:10px;z-index:400}
+.menu[hidden]{display:none}.who{display:flex;gap:12px;align-items:center;padding:8px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:6px;font-size:13px;overflow-wrap:anywhere}.who small{display:block;color:var(--muted)}
+.menu>button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;font-size:13px;color:var(--ink2)}.menu>button:hover{background:var(--bg)}
+.menu>button.out{color:#b4121f}.menu>button.out:hover{background:#fff0f1}
+.track.v{flex-direction:column;gap:0}.track.v li{display:flex;gap:12px;align-items:center;text-align:left;font-size:13px;padding:5px 0}
+.track.v li::before{margin:0;flex:none}.track.v li+li::after{display:block;top:-9px;left:13px;right:auto;width:3px;height:14px}
+.rep{border:1px solid var(--line);border-radius:16px;margin-top:10px;overflow:hidden}
+.rep summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;font-size:13px}.rep summary::-webkit-details-marker{display:none}
+.rep summary div{flex:1;min-width:0}.rep summary small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep summary em{font-style:normal;font-size:11px;font-weight:700;background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:5px 10px;max-width:46%}
+.rep summary::after{content:'▾';color:var(--muted)}.rep[open] summary::after{content:'▴'}.rep[open] summary{background:var(--bg)}
+.rep>section{padding:4px 14px 14px}
+.two-col>*,#page-scan *{min-width:0}
+@media(max-width:720px){.two-col{grid-template-columns:minmax(0,1fr)!important}.up input{width:100%;font-size:12px}}
+@media(max-width:720px){.nav-links .nav-link{flex:1;min-width:0;padding:6px 1px}.nav-links{gap:0}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand" onclick="go('home')" style="cursor:pointer">
+      <!-- LOGO IMAGE DI NAV -->
+      <img src="https://drive.google.com/thumbnail?id=1DQvOe3C8Uc3bIKkIAmXSyrkLHf4FXOZF&sz=w200" alt="Logo JAGAKERJA" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        JAGAKERJA
+        <small>Cari Kerja Aman</small>
+      </div>
+    </div>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Cari posisi, perusahaan, atau kata kunci..." id="navSearchInput">
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-nav="home"><i class="ic">🏠</i> <span>Beranda</span></button>
+      <button class="nav-link" data-nav="jobs"><i class="ic">💼</i> <span>Lowongan</span></button>
+      <button class="nav-link" data-nav="scan"><i class="ic">🔍</i> <span>Scan</span></button>
+      <button class="nav-link" data-nav="saved"><i class="ic">🔖</i> <span>Tersimpan</span> <span class="badge" id="savedBadge">0</span></button>
+      <button class="nav-link" data-nav="learn"><i class="ic">📚</i> <span>Edukasi</span></button>
+      <button class="nav-link" data-nav="lapor"><i class="ic">🚩</i> <span>Lapor</span></button>
+      </div>
+    <button class="acct" id="acct"></button>
+  </div>
+</nav>
+
+<!-- ============ PAGE: HOME ============ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Cari kerja aman, <span>tanpa takut</span> ditipu.</h1>
+      <p>JAGAKERJA menganalisis setiap lowongan dan kontrak kerja secara otomatis menggunakan NLP dan Knowledge Graph untuk melindungi Anda dari eksploitasi.</p>
+      <div class="hero-search">
+        <input type="text" placeholder="Cari posisi, perusahaan, atau lokasi..." id="heroSearchInput">
+        <button onclick="doHeroSearch()">Cari Lowongan</button>
+      </div>
+      <div class="popular">Sering dicari: <button onclick="document.getElementById('heroSearchInput').value='Administrasi';doHeroSearch()">Administrasi</button><button onclick="document.getElementById('heroSearchInput').value='Developer';doHeroSearch()">Developer</button><button onclick="document.getElementById('heroSearchInput').value='Remote';doHeroSearch()">Remote</button><button onclick="document.getElementById('heroSearchInput').value='Jakarta';doHeroSearch()">Jakarta</button></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="statJobs">0</strong><span>Lowongan dianalisis</span></div>
+        <div class="hero-stat"><strong id="statScam">0</strong><span>Lowongan Palsu Terdeteksi</span></div>
+        <div class="hero-stat"><strong id="statUsers">Rp0</strong><span>Biaya bagi pelamar</span></div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="demo-top"><span>Contoh hasil scan</span><span>Simulasi</span></div>
+      <div class="demo-ad"><mark>DIBUTUHKAN SEGERA!!</mark> Operator Produksi, gaji <mark>Rp8–12 juta</mark>, <mark>tanpa pengalaman</mark>. <mark>Wajib transfer Rp150.000</mark>. Hubungi <mark>WA only</mark>.</div>
+      <div class="demo-score"><div class="ring"><b>81</b></div><div><strong>Berisiko tinggi</strong><small>Jangan transfer uang atau kirim KTP.</small></div></div>
+      <button class="btn btn-primary" onclick="go('scan');loadExample('fake');runScan()">Lihat analisis lengkap</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div><b>1</b><strong>Tempel teksnya</strong><span>Salin isi lowongan atau kontrak kerja.</span></div>
+    <div><b>2</b><strong>Sistem memeriksa</strong><span>NLP dan Knowledge Graph mencari tanda bahaya.</span></div>
+    <div><b>3</b><strong>Putuskan dengan tenang</strong><span>Dapatkan skor risiko dan saran tindakan.</span></div>
+  </div>
+
+  <button class="blockbar" onclick="showBlocked()">⛔ <span><b>2 lowongan sedang diblokir Kementerian Ketenagakerjaan</b> (data simulasi)</span><u>Lihat daftar</u></button>
+  <div class="section-head">
+    <div>
+      <h2>Kategori Pekerjaan</h2>
+      <p>Pilih kategori untuk menemukan lowongan yang sesuai</p>
+    </div>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-head">
+        <div>
+          <h2>Lowongan Terbaru</h2>
+          <p>Dianalisis secara otomatis oleh sistem JAGAKERJA</p>
+        </div>
+        <button class="link-btn" onclick="go('jobs')">Lihat semua →</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-chip active" data-filter="all">Semua</button>
+        <button class="filter-chip" data-filter="low">✅ Aman</button>
+        <button class="filter-chip" data-filter="medium">⚠️ Waspada</button>
+        <button class="filter-chip" data-filter="high">🚨 Berisiko</button>
+        <button class="filter-chip" data-filter="blocked">⛔ Diblokir</button>
+      </div>
+      <div class="job-list" id="homeJobList"></div>
+      <button class="btn btn-primary more" onclick="go('jobs')">Lihat semua lowongan</button>
+    </div>
+    <aside>
+      <div class="scan-card">
+        <h3>🔍 Scan Lowongan</h3>
+        <p>Punya link atau teks lowongan yang mencurigakan? Scan sekarang untuk analisis risiko instan.</p>
+        <button onclick="go('scan')">Scan Sekarang</button>
+      </div>
+      <div class="widget">
+        <h3>📊 Statistik Platform</h3>
+        <div class="stat-row"><span>Lowongan dianalisis</span><strong id="wStatJobs">0</strong></div>
+        <div class="stat-row"><span>Lowongan palsu terdeteksi</span><strong id="wStatScam" style="color:var(--red)">0</strong></div>
+        <div class="stat-row"><span>Kontrak eksploitatif</span><strong id="wStatContract" style="color:var(--amber)">0</strong></div>
+        <div class="stat-row"><span>Pengguna terlindungi</span><strong style="color:var(--green)">12.480</strong></div>
+      </div>
+      <div class="widget">
+        <h3>💡 Tips Hari Ini</h3>
+        <p>Perusahaan legitimate <strong>tidak pernah</strong> meminta biaya administrasi, deposit, atau transfer uang kepada pelamar. Jika diminta, itu tanda penipuan.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ============ PAGE: JOBS ============ -->
+<div class="page" id="page-jobs">
+  <div class="section-head">
+    <div>
+      <h2>Semua Lowongan</h2>
+      <p id="jobsCount">—</p>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" data-filter="all">Semua</button>
+    <button class="filter-chip" data-filter="low">✅ Aman</button>
+    <button class="filter-chip" data-filter="medium">⚠️ Waspada</button>
+    <button class="filter-chip" data-filter="high">🚨 Berisiko</button>
+        <button class="filter-chip" data-filter="blocked">⛔ Diblokir</button>
+    <select class="filter-select" id="sortSelect">
+      <option value="newest">Terbaru</option>
+      <option value="salary">Gaji Tertinggi</option>
+      <option value="risk">Risiko Terendah</option>
+    </select>
+  </div>
+  <div class="job-list" id="allJobList"></div>
+</div>
+
+<!-- ============ PAGE: SCAN ============ -->
+<div class="page" id="page-scan">
+  <div class="section-head">
+    <div>
+      <h2>🔍 Scan Lowongan / Kontrak</h2>
+      <p>Tempel teks lowongan atau kontrak untuk dianalisis oleh mesin NLP & Knowledge Graph</p>
+    </div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="widget">
+        <h3>📝 Input Teks</h3>
+        <div style="margin-bottom:12px">
+          <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">Jenis Analisis</label>
+          <select class="filter-select" id="scanType" style="width:100%;padding:10px">
+            <option value="job">Lowongan Kerja</option>
+            <option value="contract">Kontrak Kerja</option>
+          </select>
+        </div>
+        <textarea id="scanInput" placeholder="Tempel teks lowongan atau kontrak di sini..." style="width:100%;min-height:200px;border:1.5px solid var(--line);border-radius:10px;padding:14px;font-size:14px;resize:vertical;background:var(--bg)"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="runScan()">🔍 Analisis Sekarang</button>
+          <button class="btn btn-outline" onclick="loadExample('fake')">Contoh Palsu</button>
+          <button class="btn btn-outline" onclick="loadExample('legit')">Contoh Legit</button>
+          <button class="btn btn-outline" onclick="loadExample('contract')">Contoh Kontrak</button>
+        </div>
+      </div>
+      <div class="scan-result" id="scanResult"></div>
+    </div>
+    <aside>
+      <div class="widget">
+        <h3>🛡️ Cara Kerja</h3>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">
+          <p style="margin-bottom:8px"><strong style="color:var(--ink2)">1. Praproses</strong> — Normalisasi teks & ekstraksi fitur</p>
+          <p style="margin-bottom:8px"><strong style="color:var(--ink2)">2. NLP Engine</strong> — Klasifikasi lowongan palsu & ekstraksi klausul</p>
+          <p style="margin-bottom:8px"><strong style="color:var(--ink2)">3. Knowledge Graph</strong> — Verifikasi entitas & deteksi jaringan</p>
+          <p style="margin-bottom:8px"><strong style="color:var(--ink2)">4. Risk Scoring</strong> — Skor risiko adaptif 0–100</p>
+          <p><strong style="color:var(--ink2)">5. Peringatan Dini</strong> — Penjelasan & rekomendasi tindakan</p>
+        </div>
+      </div>
+      <div class="widget">
+        <h3>🚨 Sinyal Umum</h3>
+        <div style="font-size:12px;color:var(--muted);line-height:1.8">
+          • Gaji tidak wajar<br>
+          • Permintaan biaya<br>
+          • Urgensi berlebihan<br>
+          • Kontak tidak resmi<br>
+          • Data pribadi diminta<br>
+          • Penalti berlebihan<br>
+          • Penahanan dokumen<br>
+          • Lembur tanpa upah
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ============ PAGE: SAVED ============ -->
+<div class="page" id="page-saved">
+  <div class="section-head">
+    <div>
+      <h2>🔖 Lowongan Tersimpan</h2>
+      <p>Lowongan yang Anda simpan untuk dilihat kembali</p>
+    </div>
+  </div>
+  <div class="job-list" id="savedJobList"></div>
+</div>
+
+<!-- ============ PAGE: LEARN ============ -->
+<div class="page" id="page-learn">
+  <div class="section-head">
+    <div>
+      <h2>📚 Edukasi Literasi Hukum & Digital</h2>
+      <p>Pahami hak-hak Anda dan cara melindungi diri dari penipuan rekrutmen</p>
+    </div>
+  </div>
+  <div class="cat-grid" id="eduGrid"></div>
+</div>
+
+<div class="page" id="page-akun"></div>
+<div class="page" id="page-lapor"></div>
+<div class="modal-overlay" id="auth"><div class="modal" style="max-width:440px;padding:28px" id="authBox"></div></div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head" id="modalHead"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<section class="cta">
+  <div><h2>Ragu dengan sebuah lowongan?</h2><p>Periksa dulu sebelum mengirim data atau uang.</p></div>
+  <button class="btn" onclick="go('scan')">Scan sekarang</button>
+</section>
+
+<footer class="footer">
+  <!-- LOGO DI FOOTER -->
+  <div class="footer-logo">
+    <img src="https://drive.google.com/thumbnail?id=1DQvOe3C8Uc3bIKkIAmXSyrkLHf4FXOZF&sz=w100" alt="Logo JAGAKERJA" class="logo-img" onerror="this.style.display='none'">
+    <strong>JAGAKERJA</strong>
+  </div>
+  Platform Deteksi Dini Lowongan Kerja Palsu & Klausul Kontrak Eksploitatif<br>
+  Berbasis Natural Language Processing & Knowledge Graph · Prototype Lomba UnivFair 2027 - Athaya Raihanah Kirana<br>
+  <span style="font-size:11px;opacity:.7">Data lowongan bersifat simulasi untuk keperluan demonstrasi</span>
+</footer>
+
+<script>
+/* ============================================================
+   DATA: JOBS
+   ============================================================ */
+const JOBS = [
+  {
+    id: 1,
+    title: "Staff Administrasi",
+    company: "PT Maju Bersama Sejahtera",
+    logo: "MB", color: "#1d4ed8",
+    location: "Jakarta Selatan",
+    type: "Full-time",
+    salary: "Rp4.5–6 jt",
+    category: "Administrasi",
+    posted: "2 hari lalu",
+    risk: "low",
+    riskScore: 12,
+    snippet: "Mengelola dokumen, input data, dan koordinasi administrasi. Pendidikan minimal D3/S1, pengalaman 1-2 tahun.",
+    tags: ["BPJS", "Tunjangan Transport"],
+    description: "PT Maju Bersama Sejahtera membuka lowongan Staff Administrasi untuk ditempatkan di Jakarta Selatan. Kandidat akan bertanggung jawab dalam pengelolaan dokumen, input data, dan koordinasi administrasi harian.",
+    requirements: ["Pendidikan minimal D3/S1", "Pengalaman 1-2 tahun di bidang administrasi", "Menguasai Microsoft Office", "Mampu bekerja dalam tim"],
+    benefits: ["BPJS Kesehatan", "BPJS Ketenagakerjaan", "Tunjangan transportasi"],
+    contact: "recruitment@majubersama.co.id",
+    verified: true
+  },
+  {
+    id: 2,
+    title: "Operator Produksi (SEGERA!)",
+    company: "PT Contoh Fiktif",
+    logo: "CF", color: "#dc2626",
+    location: "Bekasi",
+    type: "Full-time",
+    salary: "Rp8–12 jt",
+    category: "Produksi",
+    posted: "1 hari lalu",
+    risk: "high",
+    riskScore: 87,
+    snippet: "DIBUTUHKAN SEGERA!! Gaji Rp8-12 juta/bulan, tanpa pengalaman, langsung kerja. Wajib transfer biaya administrasi Rp150.000.",
+    tags: ["Tanpa Pengalaman", "Urgent"],
+    description: "DIBUTUHKAN SEGERA!! Operator Produksi. Gaji Rp8-12 juta/bulan, tanpa pengalaman, langsung kerja. Fasilitas: mess, makan 3x, transport. Syarat: Pria/Wanita usia 18-35, sehat jasmani. Hubungi 0812-3456-7890 (WA only). Wajib transfer biaya administrasi Rp150.000 untuk pendaftaran. Kuota terbatas, kirim data pribadi (KTP, KK, foto) segera.",
+    requirements: ["Pria/Wanita usia 18-35", "Sehat jasmani", "Tanpa pengalaman"],
+    benefits: ["Mess", "Makan 3x", "Transport"],
+    contact: "0812-3456-7890 (WA only)",
+    verified: false
+  },
+  {
+    id: 3,
+    title: "Frontend Developer",
+    company: "PT Teknologi Nusantara",
+    logo: "TN", color: "#7c3aed",
+    location: "Jakarta Pusat (Remote)",
+    type: "Full-time",
+    salary: "Rp10–15 jt",
+    category: "Teknologi",
+    posted: "3 hari lalu",
+    risk: "low",
+    riskScore: 8,
+    snippet: "Mengembangkan aplikasi web menggunakan React.js. Pengalaman minimal 2 tahun, menguasai JavaScript, HTML, CSS.",
+    tags: ["Remote", "BPJS", "Bonus"],
+    description: "PT Teknologi Nusantara mencari Frontend Developer berpengalaman untuk mengembangkan aplikasi web perusahaan. Posisi ini bersifat remote dengan tim yang tersebar di seluruh Indonesia.",
+    requirements: ["Pengalaman minimal 2 tahun", "Menguasai React.js, JavaScript, HTML, CSS", "Familiar dengan Git", "Mampu bekerja secara remote"],
+    benefits: ["Remote work", "BPJS", "Bonus tahunan", "Laptop provided"],
+    contact: "career@teknusantara.co.id",
+    verified: true
+  },
+  {
+    id: 4,
+    title: "Sales Executive",
+    company: "CV Karya Mandiri",
+    logo: "KM", color: "#059669",
+    location: "Surabaya",
+    type: "Full-time",
+    salary: "Rp3–5 jt + Komisi",
+    category: "Sales",
+    posted: "5 hari lalu",
+    risk: "medium",
+    riskScore: 45,
+    snippet: "Mencari Sales Executive untuk produk consumer goods. Gaji pokok + komisi. Pengalaman sales minimal 1 tahun.",
+    tags: ["Komisi", "BPJS"],
+    description: "CV Karya Mandiri membuka lowongan Sales Executive untuk wilayah Surabaya. Kandidat akan bertanggung jawab mencapai target penjualan dan membangun hubungan dengan pelanggan.",
+    requirements: ["Pengalaman sales minimal 1 tahun", "Memiliki kendaraan pribadi", "Komunikatif", "Target-oriented"],
+    benefits: ["Gaji pokok", "Komisi", "BPJS"],
+    contact: "hr@karyamandiri.co.id",
+    verified: false
+  },
+  {
+    id: 5,
+    title: "Graphic Designer",
+    company: "PT Kreatif Digital",
+    logo: "KD", color: "#f59e0b",
+    location: "Bandung",
+    type: "Full-time",
+    salary: "Rp5–8 jt",
+    category: "Desain",
+    posted: "4 hari lalu",
+    risk: "low",
+    riskScore: 15,
+    snippet: "Membuat desain visual untuk media sosial, banner, dan materi promosi. Menguasai Adobe Creative Suite.",
+    tags: ["BPJS", "Creative"],
+    description: "PT Kreatif Digital mencari Graphic Designer untuk tim kreatif. Kandidat akan membuat desain visual untuk berbagai kebutuhan klien dan kampanye pemasaran.",
+    requirements: ["Menguasai Adobe Photoshop, Illustrator", "Portofolio desain", "Pengalaman minimal 1 tahun", "Kreatif dan detail"],
+    benefits: ["BPJS", "Lingkungan kerja kreatif", "Tunjangan makan"],
+    contact: "hr@kreatifdigital.co.id",
+    verified: true
+  },
+  {
+    id: 6,
+    title: "Data Entry (Kerja dari Rumah)",
+    company: "PT Solusi Data Nusantara",
+    logo: "SD", color: "#dc2626",
+    location: "Remote",
+    type: "Part-time",
+    salary: "Rp7–10 jt",
+    category: "Administrasi",
+    posted: "6 jam lalu",
+    risk: "high",
+    riskScore: 78,
+    snippet: "DIBUTUHKAN SEGERA!! Data Entry, kerja dari rumah, gaji Rp7-10 juta, tanpa pengalaman. Hubungi WA 0812-xxxx. Biaya pelatihan Rp250.000.",
+    tags: ["Remote", "Urgent", "Tanpa Pengalaman"],
+    description: "DIBUTUHKAN SEGERA!! Data Entry, kerja dari rumah, gaji Rp7-10 juta, tanpa pengalaman. Hubungi WA 0812-xxxx. Wajib mengikuti pelatihan dengan biaya Rp250.000. Kirim KTP dan foto selfie.",
+    requirements: ["Tanpa pengalaman", "Memiliki HP", "Bisa mengetik"],
+    benefits: ["Kerja dari rumah", "Gaji tinggi"],
+    contact: "0812-xxxx (WA only)",
+    verified: false
+  },
+  {
+    id: 7,
+    title: "Customer Service",
+    company: "PT Layanan Prima",
+    logo: "LP", color: "#0ea5e9",
+    location: "Tangerang",
+    type: "Full-time",
+    salary: "Rp4–5.5 jt",
+    category: "Customer Service",
+    posted: "1 minggu lalu",
+    risk: "low",
+    riskScore: 18,
+    snippet: "Melayani pertanyaan dan keluhan pelanggan melalui telepon, email, dan chat. Pendidikan minimal SMA/SMK.",
+    tags: ["BPJS", "Shift"],
+    description: "PT Layanan Prima membuka lowongan Customer Service untuk ditempatkan di Tangerang. Kandidat akan menangani pertanyaan dan keluhan pelanggan melalui berbagai kanal komunikasi.",
+    requirements: ["Pendidikan minimal SMA/SMK", "Komunikatif", "Mampu bekerja shift", "Teliti"],
+    benefits: ["BPJS", "Uang makan", "Transport"],
+    contact: "hr@layananprima.co.id",
+    verified: true
+  },
+  {
+    id: 8,
+    title: "Marketing Manager",
+    company: "PT Brand Indonesia",
+    logo: "BI", color: "#8b5cf6",
+    location: "Jakarta Selatan",
+    type: "Full-time",
+    salary: "Rp15–25 jt",
+    category: "Marketing",
+    posted: "2 hari lalu",
+    risk: "low",
+    riskScore: 10,
+    snippet: "Memimpin tim marketing, menyusun strategi kampanye, dan menganalisis performa pasar. Pengalaman minimal 5 tahun.",
+    tags: ["Senior", "BPJS", "Bonus"],
+    description: "PT Brand Indonesia mencari Marketing Manager berpengalaman untuk memimpin tim marketing dan mengembangkan strategi kampanye yang efektif.",
+    requirements: ["Pengalaman minimal 5 tahun di marketing", "Mampu memimpin tim", "Analitis", "Kreatif"],
+    benefits: ["BPJS", "Bonus tahunan", "Tunjangan kesehatan"],
+    contact: "career@brandindonesia.co.id",
+    verified: true
+  },
+  {
+    id: 9,
+    title: "Admin Gudang",
+    company: "PT Logistik Cepat",
+    logo: "LC", color: "#059669",
+    location: "Cikarang",
+    type: "Full-time",
+    salary: "Rp4.5–6 jt",
+    category: "Logistik",
+    posted: "3 hari lalu",
+    risk: "medium",
+    riskScore: 38,
+    snippet: "Mengelola stok barang, input data gudang, dan koordinasi pengiriman. Pendidikan minimal SMA/SMK.",
+    tags: ["BPJS", "Shift"],
+    description: "PT Logistik Cepat membuka lowongan Admin Gudang untuk ditempatkan di Cikarang. Kandidat akan bertanggung jawab dalam pengelolaan stok dan administrasi gudang.",
+    requirements: ["Pendidikan minimal SMA/SMK", "Teliti", "Mampu bekerja shift", "Menguasai Excel"],
+    benefits: ["BPJS", "Uang makan", "Transport"],
+    contact: "hr@logistikcepat.co.id",
+    verified: false
+  },
+  {
+    id: 10,
+    title: "Content Writer (Remote)",
+    company: "PT Media Kreatif",
+    logo: "MK", color: "#7c3aed",
+    location: "Remote",
+    type: "Part-time",
+    salary: "Rp3–6 jt",
+    category: "Konten",
+    posted: "1 hari lalu",
+    risk: "low",
+    riskScore: 14,
+    snippet: "Menulis artikel, blog, dan konten media sosial. Bisa bekerja remote. Pengalaman menulis minimal 1 tahun.",
+    tags: ["Remote", "Flexible"],
+    description: "PT Media Kreatif mencari Content Writer untuk membuat artikel, blog, dan konten media sosial. Posisi ini bersifat remote dan fleksibel.",
+    requirements: ["Pengalaman menulis minimal 1 tahun", "Portofolio tulisan", "Mampu bekerja remote", "Kreatif"],
+    benefits: ["Remote", "Fleksibel", "Bonus performa"],
+    contact: "hr@mediakreatif.co.id",
+    verified: true
+  }
+];
+
+const CATEGORIES = [
+  { name: "Teknologi", icon: "💻", count: 3, color: "#7c3aed" },
+  { name: "Administrasi", icon: "📋", count: 2, color: "#1d4ed8" },
+  { name: "Sales", icon: "📈", count: 1, color: "#059669" },
+  { name: "Desain", icon: "🎨", count: 1, color: "#f59e0b" },
+  { name: "Marketing", icon: "📣", count: 1, color: "#8b5cf6" },
+  { name: "Logistik", icon: "📦", count: 1, color: "#0ea5e9" },
+  { name: "Customer Service", icon: "🎧", count: 1, color: "#ec4899" },
+  { name: "Produksi", icon: "🏭", count: 1, color: "#dc2626" }
+];
+
+const EDU = [
+  { icon: "🚩", title: "7 Ciri Lowongan Palsu", desc: "Gaji tidak wajar, proses seleksi instan, permintaan biaya, kontak tidak resmi, perusahaan tidak terdaftar, urgensi berlebihan, dan janji tanpa syarat." },
+  { icon: "⚖️", title: "Klausul Kontrak Berbahaya", desc: "Penalti pengunduran diri berlebihan, penahanan ijazah, lembur tanpa kompensasi, pemotongan upah sepihak, dan pembatasan kebebasan berserikat." },
+  { icon: "📞", title: "Saluran Pengaduan Resmi", desc: "Kemnaker: 1500-630 · Ombudsman RI: 021-2251-3737 · Polisi: 110. Laporkan penipuan rekrutmen melalui saluran resmi." },
+  { icon: "🛡️", title: "Hak Dasar Pekerja", desc: "Upah minimum, jam kerja wajar, jaminan sosial (BPJS), kebebasan berserikat, dan perlindungan dari diskriminasi sesuai UU 13/2003." },
+  { icon: "🔍", title: "Cara Verifikasi Perusahaan", desc: "Cek di AHU Kemenkumham (ahu.go.id), NIB OSS (oss.go.id), dan Kemnaker. Pastikan nama perusahaan sesuai entitas legal." },
+  { icon: "💡", title: "Tips Melamar Aman", desc: "Jangan transfer uang, jangan serahkan dokumen asli, verifikasi alamat kantor, dan minta kontrak tertulis sebelum bekerja." },
+  { icon: "📄", title: "Membaca Kontrak Kerja", desc: "Baca semua pasal, pahami hak dan kewajiban, perhatikan klausul penalti, dan jangan menandatangani tanpa membaca." },
+  { icon: "🤝", title: "Serikat Pekerja", desc: "Pekerja berhak bergabung dengan serikat. Perusahaan tidak boleh melarang atau menghalangi hak berserikat." }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let savedJobs = [];
+try { savedJobs = JSON.parse(localStorage.getItem('jagakerja_saved') || '[]'); } catch (e) {}
+let currentFilter = 'all';
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navBtn = document.querySelector(`.nav-link[data-nav="${page}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'jobs') renderJobs('allJobList', currentFilter);
+  if (page === 'saved') renderSaved();
+  if (page === 'home') renderHome();
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => go(link.dataset.nav));
+});
+
+/* ============================================================
+   RENDER HOME
+   ============================================================ */
+function renderHome() {
+  document.getElementById('statJobs').textContent = JOBS.length;
+  document.getElementById('statScam').textContent = JOBS.filter(j => j.risk === 'high').length;
+  document.getElementById('wStatJobs').textContent = JOBS.length;
+  document.getElementById('wStatScam').textContent = JOBS.filter(j => j.risk === 'high').length;
+  document.getElementById('wStatContract').textContent = 3;
+
+  document.getElementById('catGrid').innerHTML = CATEGORIES.map(c => `
+    <button class="cat-card" onclick="filterCategory('${c.name}')">
+      <div class="cat-icon" style="background:${c.color}15;color:${c.color}">${c.icon}</div>
+      <strong>${c.name}</strong>
+      <span>${c.count} lowongan</span>
+    </button>
+  `).join('');
+
+  renderJobs('homeJobList', currentFilter);
+}
+
+function filterCategory(cat) {
+  go('jobs');
+  setTimeout(() => {
+    const list = document.getElementById('allJobList');
+    const filtered = JOBS.filter(j => j.category === cat);
+    document.getElementById('jobsCount').textContent = `${filtered.length} lowongan di kategori ${cat}`;
+    list.innerHTML = filtered.length ? filtered.map(jobCard).join('') : emptyState('Tidak ada lowongan di kategori ini');
+  }, 100);
+}
+
+/* ============================================================
+   JOB CARD RENDERING
+   ============================================================ */
+function jobCard(job) {
+  const riskInfo = {
+    low: { label: 'Aman', icon: '✅' },
+    medium: { label: 'Waspada', icon: '⚠️' },
+    high: { label: 'Berisiko', icon: '🚨' }
+  }[job.risk];
+
+  const isSaved = savedJobs.includes(job.id);
+  return `
+    <div class="job-card" onclick="openJob(${job.id})">
+      <div class="job-logo" style="background:${job.color}">${job.logo}</div>
+      <div class="job-main">
+        <div class="job-title">${job.title}</div>
+        <div class="job-company">${job.company} · ${job.location}</div>
+        <div class="job-meta">
+          <span class="job-tag salary">💰 ${job.salary}</span>
+          <span class="job-tag">${job.type}</span>
+          ${job.tags.includes('Remote') ? '<span class="job-tag remote">🏠 Remote</span>' : ''}
+          ${job.tags.includes('Urgent') ? '<span class="job-tag urgent">⚡ Urgent</span>' : ''}
+        </div>
+        <div class="job-snippet">${job.snippet}</div>
+      </div>
+      <div class="job-side">
+        <div class="risk-badge ${job.risk}"><span class="dot"></span> ${riskInfo.icon} ${riskInfo.label} · ${job.riskScore}/100</div>
+        <div class="job-posted">${job.posted}</div>
+        ${isSaved ? '<span style="font-size:11px;color:var(--brand);font-weight:700">🔖 Tersimpan</span>' : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderJobs(containerId, filter = 'all') {
+  const list = document.getElementById(containerId);
+  let filtered = JOBS;
+  if (filter !== 'all') filtered = JOBS.filter(j => j.risk === filter);
+  list.innerHTML = filtered.length ? filtered.map(jobCard).join('') : emptyState('Tidak ada lowongan yang sesuai filter');
+}
+
+function emptyState(msg) {
+  return `<div class="empty"><div class="icon">🔍</div><strong>${msg}</strong><span>Coba ubah filter atau kata kunci pencarian</span></div>`;
+}
+
+/* ============================================================
+   FILTER CHIPS
+   ============================================================ */
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const parent = chip.parentElement;
+    parent.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const filter = chip.dataset.filter;
+    currentFilter = filter;
+    const container = parent.nextElementSibling;
+    if (container && container.id) renderJobs(container.id, filter);
+  });
+});
+
+document.getElementById('sortSelect')?.addEventListener('change', () => {
+  const val = document.getElementById('sortSelect').value;
+  let sorted = [...JOBS];
+  if (val === 'salary') sorted.sort((a,b) => parseInt(b.salary.match(/\d+/)[0]) - parseInt(a.salary.match(/\d+/)[0]));
+  if (val === 'risk') sorted.sort((a,b) => a.riskScore - b.riskScore);
+  document.getElementById('allJobList').innerHTML = sorted.map(jobCard).join('');
+});
+
+/* ============================================================
+   JOB DETAIL MODAL
+   ============================================================ */
+function openJob(id) {
+  const job = JOBS.find(j => j.id === id);
+  if (!job) return;
+  const riskInfo = {
+    low: { label: 'AMAN', color: 'var(--green)', bg: 'var(--green-soft)', icon: '✅' },
+    medium: { label: 'WASPADA', color: 'var(--amber)', bg: 'var(--amber-soft)', icon: '⚠️' },
+    high: { label: 'BERISIKO TINGGI', color: 'var(--red)', bg: 'var(--red-soft)', icon: '🚨' }
+  }[job.risk];
+
+  const isSaved = savedJobs.includes(job.id);
+
+  document.getElementById('modalHead').innerHTML = `
+    <div class="job-logo" style="background:${job.color};width:56px;height:56px;font-size:20px">${job.logo}</div>
+    <div style="flex:1">
+      <div class="job-title" style="font-size:18px">${job.title}</div>
+      <div class="job-company" style="margin-bottom:6px">${job.company} · ${job.location}</div>
+      <div class="job-meta" style="margin:0">
+        <span class="job-tag salary">💰 ${job.salary}</span>
+        <span class="job-tag">${job.type}</span>
+        ${job.verified ? '<span class="job-tag" style="background:var(--green-soft);color:var(--green)">✅ Terverifikasi</span>' : '<span class="job-tag" style="background:var(--red-soft);color:var(--red)">❌ Tidak Terverifikasi</span>'}
+      </div>
+    </div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  `;
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="risk-hero ${job.risk}" style="margin-bottom:18px;padding:20px">
+      <div style="font-size:13px;font-weight:700;opacity:.7;margin-bottom:4px">SKOR RISIKO</div>
+      <div class="risk-score-big" style="font-size:48px">${job.riskScore}<small>/100</small></div>
+      <div class="risk-level-label" style="font-size:15px">${riskInfo.icon} ${riskInfo.label}</div>
+      <div class="risk-desc-text">${job.risk === 'high' ? 'Lowongan ini menunjukkan pola penipuan. Disarankan untuk tidak melanjutkan.' : job.risk === 'medium' ? 'Terdapat sinyal mencurigakan. Lakukan verifikasi tambahan sebelum melamar.' : 'Lowongan ini terlihat aman. Tetap waspada dan verifikasi mandiri.'}</div>
+    </div>
+
+    <div style="margin-bottom:18px">
+      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">📋 Deskripsi</h3>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.7">${job.description}</p>
+    </div>
+
+    <div style="margin-bottom:18px">
+      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">✅ Kualifikasi</h3>
+      <ul style="font-size:13px;color:var(--ink2);line-height:1.8;padding-left:18px">
+        ${job.requirements.map(r => `<li>${r}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div style="margin-bottom:18px">
+      <h3 style="font-size:14px;font-weight:800;margin-bottom:8px">🎁 Benefit</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${job.benefits.map(b => `<span class="job-tag">${b}</span>`).join('')}
+      </div>
+    </div>
+
+    <div style="background:var(--bg);border-radius:10px;padding:14px;font-size:13px">
+      <strong style="display:block;margin-bottom:4px">📞 Kontak</strong>
+      <span style="color:var(--muted)">${job.contact}</span>
+    </div>
+  `;
+
+  document.getElementById('modalFoot').innerHTML = `
+    <button class="btn btn-outline" onclick="toggleSave(${job.id}); closeModal(); openJob(${job.id})">${isSaved ? '🔖 Hapus Simpanan' : '🔖 Simpan'}</button>
+    ${job.risk === 'high' ? '<button class="btn btn-danger" onclick="reportJob()">🚨 Laporkan Lowongan</button>' : '<button class="btn btn-primary" onclick="applyJob()">📩 Lamar Sekarang</button>'}
+  `;
+
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+
+function toggleSave(id) {
+  const idx = savedJobs.indexOf(id);
+  if (idx > -1) {
+    savedJobs.splice(idx, 1);
+    showToast('🔖 Dihapus dari simpanan');
+  } else {
+    savedJobs.push(id);
+    showToast('🔖 Lowongan disimpan');
+  }
+  try { localStorage.setItem('jagakerja_saved', JSON.stringify(savedJobs)); } catch (e) {}
+  updateSavedBadge();
+  renderHome();
+  renderJobs('allJobList', currentFilter);
+}
+
+function updateSavedBadge() {
+  document.getElementById('savedBadge').textContent = savedJobs.length;
+}
+
+function renderSaved() {
+  const list = document.getElementById('savedJobList');
+  if (savedJobs.length === 0) {
+    list.innerHTML = emptyState('Belum ada lowongan tersimpan');
+    return;
+  }
+  const saved = JOBS.filter(j => savedJobs.includes(j.id));
+  list.innerHTML = saved.map(jobCard).join('');
+}
+
+/* ============================================================
+   SCAN ENGINE
+   ============================================================ */
+const SIGNALS = [
+  { id: 'gaji_tidak_wajar', type: 'danger', pattern: /(gaji|upah|penghasilan).{0,30}(8|9|10|11|12|15|20)\s*(juta|jt)/i, label: 'Gaji tidak wajar', desc: 'Tawaran gaji jauh di atas rata-rata untuk posisi tanpa pengalaman' },
+  { id: 'tanpa_pengalaman', type: 'warning', pattern: /tanpa\s+(pengalaman|syarat)|fresh\s*graduate|langsung\s+kerja/i, label: 'Tanpa pengalaman / langsung kerja', desc: 'Proses seleksi terlalu mudah untuk posisi bergaji tinggi' },
+  { id: 'biaya_admin', type: 'danger', pattern: /(biaya|uang)\s+(administrasi|pendaftaran|jaminan|deposit|tanda\s+jadi)|transfer\s+(biaya|uang)|biaya\s+pelatihan/i, label: 'Permintaan biaya', desc: 'Perusahaan legitimate tidak meminta biaya kepada pelamar' },
+  { id: 'urgensi', type: 'warning', pattern: /(segera|secepatnya|kuota\s+terbatas|terbatas|buruan|hari\s+ini\s+saja|segera\s+hubungi|dibutuhkan\s+segera)/i, label: 'Urgensi berlebihan', desc: 'Tekanan waktu untuk membuat korban cepat memutuskan' },
+  { id: 'kontak_tidak_resmi', type: 'warning', pattern: /(WA\s+only|hubungi\s+08|sms\s+08|DM\s+instagram|chat\s+wa)/i, label: 'Kontak tidak resmi', desc: 'Komunikasi hanya melalui nomor pribadi / media sosial' },
+  { id: 'data_pribadi', type: 'danger', pattern: /(kirim|serahkan|foto|scan).{0,20}(ktp|kk|ijazah|paspor|data\s+pribadi|selfie)/i, label: 'Permintaan data pribadi', desc: 'Data pribadi diminta sebelum proses seleksi resmi' },
+  { id: 'penalti', type: 'danger', pattern: /(penalti|denda|kompensasi).{0,40}(mengundurkan\s+diri|resign|berhenti)|wajib\s+membayar.{0,30}(juta|rp)/i, label: 'Penalti pengunduran diri berlebihan', desc: 'Klausul penalti yang membebani pekerja secara tidak wajar' },
+  { id: 'penahanan_dokumen', type: 'danger', pattern: /(ijazah|dokumen|paspor).{0,20}(ditahan|disimpan|dipegang)\s+(perusahaan|oleh)/i, label: 'Penahanan dokumen', desc: 'Perusahaan menahan dokumen asli pekerja — melanggar hukum' },
+  { id: 'lembur_tanpa_kompensasi', type: 'danger', pattern: /(lembur|jam\s+kerja).{0,30}(tanpa\s+(bayaran|kompensasi|upah)|tidak\s+dibayar)|tanpa\s+(upah\s+)?lembur/i, label: 'Lembur tanpa kompensasi', desc: 'Jam kerja berlebihan tanpa upah lembur sesuai ketentuan' },
+  { id: 'upah_di_bawah_minimum', type: 'danger', pattern: /(upah|gaji).{0,60}(di\s+bawah|kurang\s+dari|tidak\s+memenuhi).{0,20}(minimum|UMR|UMP|UMK)/i, label: 'Upah di bawah minimum', desc: 'Upah yang ditawarkan di bawah ketentuan upah minimum regional' },
+  { id: 'pemotongan_sepihak', type: 'danger', pattern: /(potong|motong|pemotongan)\s+(upah|gaji).{0,30}(sepihak|tanpa\s+pemberitahuan|tanpa\s+persetujuan)/i, label: 'Pemotongan upah sepihak', desc: 'Perusahaan memotong upah tanpa persetujuan pekerja' },
+  { id: 'larangan_serikat', type: 'danger', pattern: /(dilarang|tidak\s+boleh|larangan).{0,20}(serikat|berserikat|organisasi\s+pekerja|union)/i, label: 'Pembatasan kebebasan berserikat', desc: 'Melanggar hak konstitusional pekerja untuk berserikat' },
+  { id: 'jam_kerja_berlebihan', type: 'warning', pattern: /(12|14|16)\s+jam\s+(sehari|per\s+hari)|6\s+hari\s+(seminggu|per\s+minggu)/i, label: 'Jam kerja berlebihan', desc: 'Jam kerja melebihi batas wajar yang ditetapkan UU Ketenagakerjaan' },
+  { id: 'penempatan_sepihak', type: 'warning', pattern: /(ditempatkan|ditugaskan).{0,30}(mana\s+pun|sesuai\s+kebijakan\s+perusahaan|seluruh\s+wilayah)/i, label: 'Penempatan sepihak', desc: 'Klausul yang memberi perusahaan kebebasan memindahkan pekerja tanpa persetujuan' }
+];
+
+const KG_ENTITIES = [
+  { name: 'PT Maju Bersama Sejahtera', type: 'perusahaan', status: 'verified', note: 'Terdaftar di AHU Kemenkumham & NIB OSS' },
+  { name: 'PT Contoh Fiktif', type: 'perusahaan', status: 'suspicious', note: 'Tidak ditemukan di database resmi' },
+  { name: 'CV Karya Mandiri', type: 'perusahaan', status: 'unknown', note: 'Perlu verifikasi manual' },
+  { name: 'Agen Rekrutmen X', type: 'agen', status: 'suspicious', note: 'Terafiliasi dengan 3 aduan penipuan' },
+  { name: '0812-3456-7890', type: 'kontak', status: 'suspicious', note: 'Nomor pribadi, bukan kontak resmi perusahaan' },
+  { name: 'Jakarta Selatan', type: 'lokasi', status: 'verified', note: 'Lokasi valid' },
+  { name: 'recruitment@majubersama.co.id', type: 'kontak', status: 'verified', note: 'Domain email resmi perusahaan' }
+];
+
+function analyzeText(text, type) {
+  const detectedSignals = [];
+  let nlpScore = 0;
+  SIGNALS.forEach(sig => {
+    if (sig.pattern.test(text)) {
+      detectedSignals.push(sig);
+      nlpScore += sig.type === 'danger' ? 18 : 10;
+    }
+  });
+  const capsRatio = (text.match(/[A-Z]/g) || []).length / (text.length || 1);
+  if (capsRatio > 0.35) {
+    detectedSignals.push({ type: 'warning', label: 'Penggunaan huruf kapital berlebihan', desc: 'Sering digunakan untuk menciptakan urgensi palsu' });
+    nlpScore += 8;
+  }
+  const exclamations = (text.match(/!/g) || []).length;
+  if (exclamations > 3) {
+    detectedSignals.push({ type: 'warning', label: 'Tanda seru berlebihan', desc: 'Indikasi gaya penulisan yang manipulatif' });
+    nlpScore += 6;
+  }
+
+  const entities = [];
+  const lower = text.toLowerCase();
+  KG_ENTITIES.forEach(e => {
+    if (lower.includes(e.name.toLowerCase()) || (e.type === 'kontak' && text.includes(e.name))) entities.push(e);
+  });
+  const phoneMatch = text.match(/08\d{2}[- ]?\d{4}[- ]?\d{3,4}/);
+  if (phoneMatch && !entities.some(e => e.name === phoneMatch[0])) {
+    entities.push({ name: phoneMatch[0], type: 'kontak', status: 'suspicious', note: 'Nomor pribadi terdeteksi' });
+  }
+  const emailMatch = text.match(/[\w.-]+@[\w.-]+\.\w+/);
+  if (emailMatch && !entities.some(e => e.name === emailMatch[0])) {
+    const isOfficial = /\.(co\.id|go\.id|ac\.id|com)$/.test(emailMatch[0]) && !/gmail|yahoo|hotmail|outlook/.test(emailMatch[0]);
+    entities.push({ name: emailMatch[0], type: 'kontak', status: isOfficial ? 'verified' : 'suspicious', note: isOfficial ? 'Domain email terlihat resmi' : 'Email pribadi/gratis' });
+  }
+  const ptMatches = text.match(/PT\.?\s+[A-Z][a-zA-Z]+(\s+[A-Z][a-zA-Z]+){0,3}/g);
+  if (ptMatches) {
+    ptMatches.forEach(pt => {
+      if (!entities.some(e => e.name.toLowerCase() === pt.toLowerCase())) {
+        const known = KG_ENTITIES.find(e => e.name.toLowerCase() === pt.toLowerCase());
+        entities.push(known || { name: pt, type: 'perusahaan', status: 'unknown', note: 'Belum terverifikasi di database resmi' });
+      }
+    });
+  }
+
+  let kgScore = 0;
+  entities.forEach(e => {
+    if (e.status === 'suspicious') kgScore += 15;
+    else if (e.status === 'unknown') kgScore += 8;
+    else if (e.status === 'verified') kgScore -= 5;
+  });
+  kgScore = Math.max(0, Math.min(60, kgScore));
+
+  let consistencyScore = 0;
+  if (type === 'job') {
+    if (/(gaji|upah).{0,30}(8|9|10|11|12|15|20)\s*(juta|jt)/i.test(text) && /tanpa\s+pengalaman/i.test(text)) consistencyScore += 20;
+    if (/(segera|kuota\s+terbatas)/i.test(text) && /(biaya|transfer)/i.test(text)) consistencyScore += 15;
+  }
+  if (type === 'contract') {
+    if (/(penalti|denda).{0,40}(mengundurkan\s+diri|resign)/i.test(text) && /(ijazah|dokumen).{0,20}(ditahan|disimpan)/i.test(text)) consistencyScore += 15;
+  }
+  consistencyScore = Math.min(20, consistencyScore);
+
+  nlpScore = Math.min(60, nlpScore);
+  kgScore = Math.min(40, kgScore);
+
+  const finalScore = Math.max(0, Math.min(100, Math.max(Math.round(nlpScore/60*55 + kgScore/40*30 + consistencyScore/20*15), detectedSignals.filter(x => x.type==='danger').length >= 4 ? 75 : 0)));
+
+  let level, label, desc, color;
+  if (finalScore <= 30) {
+    level = 'low'; color = '#059669';
+    label = 'RISIKO RENDAH';
+    desc = 'Lowongan/kontrak ini terlihat aman. Tetap waspada dan verifikasi mandiri sebelum mengambil keputusan.';
+  } else if (finalScore <= 60) {
+    level = 'medium'; color = '#d97706';
+    label = 'RISIKO SEDANG';
+    desc = 'Terdapat sinyal mencurigakan. Lakukan verifikasi tambahan sebelum melanjutkan proses.';
+  } else {
+    level = 'high'; color = '#dc2626';
+    label = 'RISIKO TINGGI';
+    desc = 'Terdeteksi pola lowongan palsu atau klausul eksploitatif. Disarankan untuk TIDAK melanjutkan.';
+  }
+
+  const breakdown = [
+    { label: 'Skor NLP', value: Math.round(nlpScore), max: 60, color: '#2563eb' },
+    { label: 'Skor Knowledge Graph', value: Math.round(kgScore), max: 40, color: '#7c3aed' },
+    { label: 'Skor Konsistensi', value: Math.round(consistencyScore), max: 20, color: '#d97706' }
+  ];
+
+  const recommendations = [];
+  if (finalScore > 60) {
+    recommendations.push('Jangan transfer uang dalam bentuk apa pun kepada perusahaan atau agen.');
+    recommendations.push('Jangan serahkan dokumen asli (KTP, ijazah, paspor) sebelum kontrak resmi ditandatangani.');
+    recommendations.push('Laporkan lowongan ini ke Kemnaker (1500-630) dan Ombudsman RI.');
+    recommendations.push('Verifikasi perusahaan di ahu.go.id dan oss.go.id sebelum melamar.');
+  } else if (finalScore > 30) {
+    recommendations.push('Lakukan verifikasi mandiri: cek nama perusahaan di AHU Kemenkumham dan NIB OSS.');
+    recommendations.push('Hubungi perusahaan melalui kontak resmi (bukan nomor pribadi) untuk konfirmasi lowongan.');
+    recommendations.push('Jangan memberikan data pribadi sebelum proses seleksi resmi.');
+    recommendations.push('Baca kontrak kerja dengan teliti sebelum menandatangani.');
+  } else {
+    recommendations.push('Tetap waspada dan baca kontrak kerja dengan teliti sebelum menandatangani.');
+    recommendations.push('Simpan bukti komunikasi dan dokumen untuk keperluan darurat.');
+    recommendations.push('Pastikan perusahaan terdaftar di AHU Kemenkumham dan NIB OSS.');
+  }
+
+  return { score: finalScore, level, label, desc, color, signals: detectedSignals, entities, breakdown, recommendations };
+}
+
+function runScan() {
+  const text = document.getElementById('scanInput').value.trim();
+  if (!text) { showToast('⚠️ Masukkan teks terlebih dahulu'); return; }
+  const type = document.getElementById('scanType').value;
+  const res = analyzeText(text, type);
+
+  const resultEl = document.getElementById('scanResult');
+  resultEl.classList.add('active');
+
+  resultEl.innerHTML = `
+    <div class="risk-hero ${res.level}">
+      <div class="risk-score-big">${res.score}<small>/100</small></div>
+      <div class="risk-level-label">${res.label}</div>
+      <div class="risk-desc-text">${res.desc}</div>
+      <div class="risk-meter"><div class="risk-meter-fill" style="width:${res.score}%;background:${res.color}"></div></div>
+    </div>
+
+    <div class="breakdown-grid">
+      ${res.breakdown.map(b => `
+        <div class="breakdown-item">
+          <div class="label">${b.label}</div>
+          <div class="value" style="color:${b.color}">${b.value}<span style="font-size:13px;color:var(--muted)">/${b.max}</span></div>
+          <div class="bar"><div class="bar-fill" style="width:${(b.value/b.max*100)}%;background:${b.color}"></div></div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="widget">
+      <h3>🚨 Sinyal Terdeteksi (${res.signals.length})</h3>
+      ${res.signals.length ? `<ul class="signal-list">${res.signals.map(s => `
+        <li class="signal-item ${s.type}">
+          <span class="sig-icon">${s.type === 'danger' ? '🚨' : s.type === 'warning' ? '⚠️' : 'ℹ️'}</span>
+          <div><strong>${s.label}</strong><span>${s.desc}</span></div>
+        </li>
+      `).join('')}</ul>` : '<p style="font-size:13px;color:var(--muted)">Tidak ada sinyal mencurigakan yang terdeteksi.</p>'}
+    </div>
+
+    <div class="widget">
+      <h3>🕸️ Penalaran Knowledge Graph</h3>
+      ${res.entities.length ? `<div class="kg-nodes">${res.entities.map(e => `
+        <div class="kg-node ${e.status}">
+          <span class="dot"></span>
+          <div><strong>${e.name}</strong><small>${e.type} · ${e.note}</small></div>
+        </div>
+      `).join('')}</div>` : '<p style="font-size:13px;color:var(--muted)">Tidak ada entitas yang teridentifikasi.</p>'}
+    </div>
+
+    <div class="widget">
+      <h3>💡 Rekomendasi Tindakan</h3>
+      ${res.recommendations.map((r, i) => `
+        <div class="rec-item"><div class="rec-num">${i+1}</div><div>${r}</div></div>
+      `).join('')}
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      ${res.level === 'high' ? '<button class="btn btn-danger" onclick="reportJob()">🚨 Laporkan ke Kemnaker</button>' : ''}
+      <button class="btn btn-outline" onclick="document.getElementById('scanInput').value=''; document.getElementById('scanResult').classList.remove('active')">🔄 Scan Baru</button>
+    </div>
+  `;
+}
+
+function loadExample(type) {
+  const examples = {
+    fake: `DIBUTUHKAN SEGERA!! Operator Produksi\nGaji Rp8-12 juta/bulan, tanpa pengalaman, langsung kerja.\nFasilitas: mess, makan 3x, transport.\nSyarat: Pria/Wanita usia 18-35, sehat jasmani.\nHubungi 0812-3456-7890 (WA only).\nWajib transfer biaya administrasi Rp150.000 untuk pendaftaran.\nKuota terbatas, kirim data pribadi (KTP, KK, foto) segera.`,
+    legit: `PT Maju Bersama Sejahtera\nLowongan: Staff Administrasi\nLokasi: Jakarta Selatan\nKualifikasi:\n- Pendidikan minimal D3/S1\n- Pengalaman 1-2 tahun di bidang administrasi\n- Menguasai Microsoft Office\n- Mampu bekerja dalam tim\nDeskripsi:\nMelakukan pengelolaan dokumen, input data, dan koordinasi administrasi.\nGaji: Rp4.500.000 - Rp6.000.000\nBenefit: BPJS Kesehatan, BPJS Ketenagakerjaan, tunjangan transportasi.\nProses seleksi: administrasi, wawancara, tes teknis.\nKirim CV ke: recruitment@majubersama.co.id\nPerusahaan terdaftar di AHU Kemenkumham dan NIB OSS.`,
+    contract: `PERJANJIAN KERJA\nPasal 1: Pekerja bersedia ditempatkan di lokasi mana pun sesuai kebijakan perusahaan.\nPasal 2: Upah dibayarkan sebesar Rp2.500.000 per bulan, di bawah upah minimum provinsi.\nPasal 3: Pekerja wajib bekerja 12 jam sehari, 6 hari seminggu, tanpa lembur berbayar.\nPasal 4: Jika pekerja mengundurkan diri sebelum 2 tahun, wajib membayar penalti Rp10.000.000.\nPasal 5: Ijazah asli ditahan perusahaan selama masa kerja.\nPasal 6: Pekerja dilarang bergabung dengan serikat buruh.\nPasal 7: Perusahaan berhak memotong upah sepihak tanpa pemberitahuan.`
+  };
+  document.getElementById('scanInput').value = examples[type];
+  document.getElementById('scanType').value = type === 'contract' ? 'contract' : 'job';
+  document.getElementById('scanResult').classList.remove('active');
+}
+
+/* ============================================================
+   MISC ACTIONS
+   ============================================================ */
+function doHeroSearch() {
+  const q = document.getElementById('heroSearchInput').value.trim().toLowerCase();
+  if (!q) { go('jobs'); return; }
+  go('jobs');
+  setTimeout(() => {
+    const filtered = JOBS.filter(j =>
+      j.title.toLowerCase().includes(q) ||
+      j.company.toLowerCase().includes(q) ||
+      j.location.toLowerCase().includes(q) ||
+      j.category.toLowerCase().includes(q)
+    );
+    document.getElementById('jobsCount').textContent = `${filtered.length} lowongan ditemukan untuk "${q}"`;
+    document.getElementById('allJobList').innerHTML = filtered.length ? filtered.map(jobCard).join('') : emptyState(`Tidak ada lowongan untuk "${q}"`);
+  }, 100);
+}
+
+document.getElementById('navSearchInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return;
+    go('jobs');
+    setTimeout(() => {
+      const filtered = JOBS.filter(j =>
+        j.title.toLowerCase().includes(q) ||
+        j.company.toLowerCase().includes(q) ||
+        j.location.toLowerCase().includes(q)
+      );
+      document.getElementById('jobsCount').textContent = `${filtered.length} lowongan ditemukan`;
+      document.getElementById('allJobList').innerHTML = filtered.length ? filtered.map(jobCard).join('') : emptyState('Tidak ada hasil');
+    }, 100);
+  }
+});
+
+function applyJob() {
+  closeModal();
+  showToast('📩 Lamaran Anda telah dikirim (simulasi)');
+}
+
+function reportJob() {
+  closeModal();
+  showToast('🚨 Laporan telah diteruskan ke Kemnaker (simulasi)');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  updateSavedBadge();
+  renderHome();
+  document.getElementById('eduGrid').innerHTML = EDU.map(e => `
+    <div class="cat-card" style="cursor:default">
+      <div class="cat-icon" style="background:var(--brand-soft)">${e.icon}</div>
+      <strong>${e.title}</strong>
+      <span style="line-height:1.6">${e.desc}</span>
+    </div>
+  `).join('');
+  document.getElementById('jobsCount').textContent = `${JOBS.length} lowongan tersedia`;
+  renderJobs('allJobList', 'all');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+init();
+
+/* ===== IKON ===== */
+const P={'🏠':'M3 11l9-8 9 8M5 10v10h14V10','💼':'M3 8h18v12H3zM8 8V4h8v4','🔍':'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4','🔖':'M6 3h12v18l-6-4-6 4z','📚':'M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v14','✅':'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6','⚠️':'M12 3l10 18H2zM12 10v4M12 17v1','🚨':'M7 18v-6a5 5 0 0110 0v6M4 21h16M12 2v2','⛔':'M12 3a9 9 0 100 18 9 9 0 000-18zM6 6l12 12','💰':'M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6z','⚡':'M13 2L4 14h7l-1 8 10-13h-7z','🛡️':'M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z','📊':'M4 20V10M10 20V4M16 20v-7M22 20H2','💡':'M9 18h6M10 22h4M12 2a7 7 0 00-4 13v3h8v-3a7 7 0 00-4-13z','📝':'M4 20h4L20 8l-4-4L4 16z','📋':'M6 4h12v17H6zM9 2h6v4H9zM9 11h6M9 15h6','💻':'M4 5h16v11H4zM2 20h20','📈':'M3 17l6-6 4 4 8-8M15 7h6v6','🎨':'M12 3s7 7 7 11a7 7 0 01-14 0c0-4 7-11 7-11z','📣':'M3 10v4h4l10 5V5L7 10zM20 9v6','📦':'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10','🎧':'M4 15v-3a8 8 0 0116 0v3M4 14h3v6H4zM17 14h3v6h-3z','🏭':'M3 21V9l6 4V9l6 4V3h6v18z','🚩':'M5 22V3h13l-3 5 3 5H5','⚖️':'M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8','📞':'M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4c-9 2-18-7-16-16z','📄':'M6 2h9l4 4v16H6zM9 12h7M9 16h7','🤝':'M9 4a4 4 0 100 8 4 4 0 000-8zM2 21a7 7 0 0114 0M17 5a4 4 0 010 7M18 15a7 7 0 014 6','🎁':'M4 10h16v11H4zM3 6h18v4H3zM12 6v15M12 6C7 6 7 1 12 6c5-5 5 0 0 0','📩':'M3 5h18v14H3zM3 6l9 7 9-7','❌':'M6 6l12 12M18 6L6 18','🔄':'M20 11a8 8 0 10-2 6M20 4v7h-7','🕸️':'M12 3v18M3 12h18M6 6l12 12M18 6L6 18'};
+const RE=new RegExp(Object.keys(P).join('|'),'gu');
+function icons(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);
+a.forEach(n=>{const el=n.parentElement;if(!el||/SCRIPT|STYLE|TEXTAREA/.test(el.tagName)||!n.data.match(RE))return;
+if(el.tagName==='OPTION'){n.data=n.data.replace(RE,'');return}
+const t=document.createElement('template');t.innerHTML=esc(n.data).replace(RE,m=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[m]}"/></svg>`);n.replaceWith(t.content)})}
+function esc(v){return String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('jk_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('jk_'+k,JSON.stringify(v))}catch(e){}};
+let users=load('users',[]),me=load('me',null),apps=load('apps',[]),posts=load('posts',[]),openId;
+
+/* ===== LOWONGAN DIBLOKIR (SIMULASI) ===== */
+[[101,'Staf Gudang Luar Negeri','PT Fiktif Global Karier','Batam','Rp18–25 jt','Meminta paspor ditahan dan biaya keberangkatan Rp5.000.000'],
+ [102,'Admin Online Paruh Waktu','CV Contoh Cuan Instan','Remote','Rp9–14 jt','Modus deposit tugas berbayar']].forEach(([id,title,company,location,salary,reason])=>JOBS.push({id,title,company,location,salary,reason,blocked:true,logo:'!',color:'#b4121f',type:'Full-time',category:'Administrasi',posted:'Diblokir',risk:'high',riskScore:95,snippet:reason,tags:[],description:reason,requirements:['Tidak tersedia'],benefits:[],contact:'Disembunyikan demi keamanan',verified:false}));
+posts.filter(x=>!x.held).forEach(x=>JOBS.unshift(x));
+
+const card0=jobCard;
+jobCard=j=>j.blocked?card0(j).replace('class="job-card"','class="job-card blocked"').replace(/<div class="risk-badge[\s\S]*?<\/div>/,'<div class="stamp">⛔ Diblokir Kemnaker</div>'):card0(j);
+const jobs0=renderJobs;
+renderJobs=(c,f='all')=>{if(f!=='blocked')return jobs0(c,f);document.getElementById(c).innerHTML=JOBS.filter(j=>j.blocked).map(jobCard).join('')};
+function showBlocked(){go('jobs');document.querySelector('#page-jobs [data-filter=blocked]').click()}
+const open0=openJob;
+openJob=id=>{openId=id;open0(id);const j=JOBS.find(x=>x.id===id);if(!j.blocked)return;
+document.getElementById('modalBody').innerHTML=`<div class="ban"><b>⛔ Lowongan ini sedang diblokir Kementerian Ketenagakerjaan</b><br>Alasan: ${j.reason}.<br>Lamaran ditutup. Data simulasi, bukan keputusan resmi.</div>`;
+document.getElementById('modalFoot').innerHTML='<button class="btn btn-outline" onclick="closeModal()">Tutup</button>'};
+
+/* ===== AKUN ===== */
+async function hash(t){try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].join('.')}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
+const rolePick=r=>`<div class="roles">${[['seeker','🔍 Pencari kerja'],['employer','💼 Pemberi kerja']].map(([v,l])=>`<label><input type="radio" name="role" value="${v}" ${v===r?'checked':''} onchange="document.getElementById('co')&&(document.getElementById('co').hidden=this.value!=='employer')"> ${l}</label>`).join('')}</div>`;
+function auth(reg){const b=document.getElementById('authBox');
+b.innerHTML=`<h2>${reg?'Buat akun':'Masuk ke JAGAKERJA'}</h2>${rolePick('seeker')}<form onsubmit="submitAuth(event,${reg})">
+${reg?'<input class="f" name="nama" placeholder="Nama lengkap" required><input class="f" id="co" name="company" placeholder="Nama perusahaan" hidden>':''}
+<input class="f" name="email" type="email" placeholder="Email" required><input class="f" name="pw" type="password" placeholder="Kata sandi (min. 6)" minlength="6" required>
+<button class="btn btn-primary" style="width:100%">${reg?'Daftar':'Masuk'}</button></form>
+<p style="font-size:13px;margin:12px 0"><button class="link-btn" onclick="auth(${!reg})">${reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar'}</button></p>
+<div class="roles"><button class="btn btn-outline btn-sm" onclick="demo('seeker')">Demo pencari</button><button class="btn btn-outline btn-sm" onclick="demo('employer')">Demo perusahaan</button></div>
+<p style="font-size:11px;color:var(--muted)">Prototipe: akun hanya tersimpan di browser ini. Jangan pakai kata sandi asli.</p>`;
+document.getElementById('auth').classList.add('active')}
+async function submitAuth(e,reg){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),role=document.querySelector('[name=role]:checked').value,email=d.email.toLowerCase(),h=await hash(email+d.pw);
+let u=users.find(x=>x.email===email);
+if(reg){if(u)return showToast('⚠️ Email sudah terdaftar');if(role==='employer'&&!d.company.trim())return showToast('⚠️ Isi nama perusahaan');
+u={email,h,role,nama:d.nama.trim(),company:(d.company||'').trim()};users.push(u);save('users',users)}
+else if(!u||u.h!==h)return showToast('⚠️ Email atau kata sandi salah');
+else if(u.role!==role)return showToast('⚠️ Akun ini terdaftar sebagai '+(u.role==='seeker'?'pencari kerja':'pemberi kerja'));
+login(u)}
+function demo(r){login(r==='seeker'?{email:'pelamar@demo.id',nama:'Ayu',role:r}:{email:'hr@demo.id',nama:'Budi',role:r,company:'PT Teknologi Nusantara'})}
+function login(u){me={email:u.email,nama:u.nama,role:u.role,company:u.company};save('me',me);document.getElementById('auth').classList.remove('active');acct();go('akun');dash();showToast('✅ Selamat datang, '+me.nama)}
+function logout(){me=null;save('me',null);acct();go('home')}
+function acct(){const b=document.getElementById('acct');b.textContent=me?`${me.nama.split(' ')[0]} · ${me.role==='seeker'?'Pelamar':'Perusahaan'}`:'Masuk / Daftar';b.onclick=()=>me?(go('akun'),dash()):auth(false)}
+document.getElementById('auth').onclick=e=>{if(e.target.id==='auth')e.target.classList.remove('active')};
+
+/* ===== DASBOR ===== */
+function dash(){const el=document.getElementById('page-akun'),seek=me.role==='seeker';
+const head=`<div class="section-head"><div><h2>Halo, ${esc(me.nama)}</h2><p>${seek?'Akun pencari kerja':'Akun pemberi kerja: '+esc(me.company)}</p></div><button class="btn btn-outline btn-sm" onclick="logout()">Keluar</button></div>`;
+if(seek){const a=apps.filter(x=>x.email===me.email);el.innerHTML=head+`<div class="widget"><h3>📩 Lamaran saya (${a.length})</h3>${a.map(x=>`<div class="stat-row"><span>${x.title} · ${x.company}</span><strong>Terkirim ${x.date}</strong></div>`).join('')||'<p>Belum ada lamaran.</p>'}</div><button class="btn btn-primary" onclick="go('jobs')">Cari lowongan</button>`;return}
+const mine=[...posts.filter(x=>x.held&&x.owner===me.email),...JOBS.filter(j=>j.company===esc(me.company))];
+el.innerHTML=head+`<div class="two-col"><form class="widget" onsubmit="post(event)"><h3>📝 Pasang lowongan</h3><input class="f" name="title" placeholder="Posisi" required><input class="f" name="location" placeholder="Lokasi" required><input class="f" name="salary" placeholder="Gaji, contoh: Rp5–7 jt" required><textarea class="f" name="description" rows="5" placeholder="Deskripsi dan syarat" required></textarea><button class="btn btn-primary">Periksa & terbitkan</button></form>
+<div class="widget"><h3>📋 Lowongan perusahaan</h3>${mine.map(j=>{const a=apps.filter(x=>x.job===j.id);return `<div class="stat-row"><span>${j.title}<br><small>${a.map(x=>esc(x.nama)+' ('+esc(x.email)+')').join(', ')}</small></span><strong>${j.held?'⛔ Ditahan':a.length+' pelamar'}</strong></div>`}).join('')||'<p>Belum ada lowongan.</p>'}</div></div>`}
+function post(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),r=analyzeText(Object.values(d).join(' '),'job');
+const held=r.level==='high'||r.signals.some(x=>x.id==='biaya_admin');for(const k in d)d[k]=esc(d[k]);
+const j={...d,id:Date.now(),company:esc(me.company),owner:me.email,held,logo:esc(me.company.slice(0,2).toUpperCase()),color:'#2f55f5',type:'Full-time',category:'Lainnya',posted:'Baru saja',risk:r.level,riskScore:r.score,snippet:d.description,tags:[],requirements:['Lihat deskripsi'],benefits:[],contact:esc(me.email),verified:false};
+posts.push(j);save('posts',posts);if(!held)JOBS.unshift(j);dash();showToast(held?'⛔ Ditahan: terdeteksi tanda penipuan':'✅ Lowongan terbit')}
+applyJob=()=>{const j=JOBS.find(x=>x.id===openId);closeModal();if(!me)return auth(false);
+if(me.role!=='seeker')return showToast('⚠️ Masuk sebagai pencari kerja untuk melamar');
+if(apps.some(x=>x.job===j.id&&x.email===me.email))return showToast('⚠️ Anda sudah melamar');
+apps.push({job:j.id,title:j.title,company:j.company,email:me.email,nama:me.nama,date:new Date().toLocaleDateString('id-ID')});save('apps',apps);showToast('✅ Lamaran tersimpan')};
+
+/* ===== PROGRES LAMARAN ===== */
+const STAGES=['Lamaran terkirim','Seleksi berkas','User checking','Interview HR','Interview user','Penawaran','Diterima'];
+const now=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+if(load('apps',null)===null){apps.push({job:3,title:'Frontend Developer',company:'PT Teknologi Nusantara',email:'pelamar@demo.id',nama:'Ayu',date:now(),stage:2,log:[{s:2,d:now(),n:'Berkas lolos, sedang ditinjau tim pengguna (contoh).'}]});save('apps',apps)}
+
+function tracker(a){const st=a.stage||0;return `<ol class="track">${STAGES.map((n,i)=>`<li class="${i<st||(st===6&&i===6)?'done':i===st?(a.rejected?'now no':'now'):''}">${n}</li>`).join('')}</ol>`}
+function history(a){return `<div class="log">${[...(a.log||[])].reverse().map(l=>`<div><b>${l.d}</b> · ${l.r?'Tidak lolos':STAGES[l.s]}${l.n?': '+esc(l.n):''}</div>`).join('')}<div><b>${a.date}</b> · Lamaran terkirim</div></div>`}
+
+function update(i,reject){const a=apps[i],n=document.getElementById('note'+i).value.trim();
+if(reject){a.rejected=true}else{a.stage=Math.min(6,(a.stage||0)+1)}
+(a.log=a.log||[]).push({s:a.stage||0,d:now(),n,r:reject});save('apps',apps);dash();showToast(reject?'Pelamar diberi tahu: tidak lolos':'✅ Progres diperbarui: '+STAGES[a.stage])}
+
+const dash0=dash;
+dash=()=>{dash0();const el=document.getElementById('page-akun');
+if(me.role==='seeker'){const w=el.querySelector('.widget'),mine=apps.filter(a=>a.email===me.email);
+w.innerHTML=`<h3>📩 Progres lamaran saya (${mine.length})</h3>${mine.length?'':'<p>Belum ada lamaran.</p>'}`;
+mine.forEach(a=>w.insertAdjacentHTML('beforeend',`<div style="border-top:1px solid var(--line);padding:16px 0"><strong>${a.title}</strong><p>${a.company} · ${a.rejected?'Tidak lolos':a.stage===6?'Diterima':'Sedang diproses'}</p>${tracker(a)}${history(a)}</div>`));return}
+const ids=JOBS.filter(j=>j.company===esc(me.company)).map(j=>j.id),list=apps.map((a,i)=>[a,i]).filter(([a])=>ids.includes(a.job));
+el.insertAdjacentHTML('beforeend',`<div class="widget"><h3>📊 Kelola progres pelamar (${list.length})</h3>${list.length?'':'<p>Belum ada pelamar.</p>'}${list.map(([a,i])=>{const end=a.rejected||a.stage===6;return `<div style="border-top:1px solid var(--line);padding:16px 0"><strong>${esc(a.nama)}</strong><p>${a.title} · ${esc(a.email)}</p>${tracker(a)}${end?'':`<input class="f" id="note${i}" placeholder="Catatan untuk pelamar, mis. jadwal dan tautan interview"><button class="btn btn-primary btn-sm" onclick="update(${i},false)">Lanjut ke: ${STAGES[(a.stage||0)+1]}</button> <button class="btn btn-outline btn-sm" onclick="if(this.dataset.ok)update(${i},true);else{this.dataset.ok=1;this.textContent='Klik lagi untuk menolak'}">Tidak lolos</button>`}${history(a)}</div>`}).join('')}</div>`)};
+
+const apply0=applyJob;
+applyJob=()=>{const n=apps.length;apply0();if(apps.length>n){go('akun');dash()}};
+
+/* ===== NIB OSS ===== */
+const auth0=auth;
+auth=reg=>{auth0(reg);if(!reg)return;const box=document.getElementById('authBox'),co=document.getElementById('co');
+co.insertAdjacentHTML('afterend','<div id="nib" hidden><input class="f" name="nib" inputmode="numeric" pattern="[0-9]{13}" title="13 digit angka" placeholder="Nomor NIB (13 digit)"><label class="up">Unggah dokumen NIB dari OSS (PDF/JPG/PNG, maks. 5 MB)<input type="file" name="nibfile" accept=".pdf,.jpg,.jpeg,.png"></label></div>');
+box.querySelectorAll('[name=role]').forEach(r=>r.addEventListener('change',()=>{const emp=r.value==='employer',n=document.getElementById('nib');n.hidden=!emp;co.required=emp;n.querySelectorAll('input').forEach(i=>i.required=emp)}))};
+const submit0=submitAuth;
+submitAuth=async(e,reg)=>{e.preventDefault();const d=new FormData(e.target),f=d.get('nibfile'),emp=document.querySelector('[name=role]:checked').value==='employer';
+if(reg&&emp&&f.size>5*1024*1024)return showToast('⚠️ Ukuran dokumen NIB maksimal 5 MB');
+await submit0(e,reg);
+if(reg&&emp&&me&&me.email===d.get('email').toLowerCase()){const u=users.find(x=>x.email===me.email);u.nib=d.get('nib');u.nibFile=f.name;save('users',users);dash()}};
+const dash1=dash;
+dash=()=>{dash1();if(me.role!=='employer')return;const u=users.find(x=>x.email===me.email);
+document.querySelector('#page-akun .section-head').insertAdjacentHTML('afterend',`<div class="widget"><h3>🛡️ Verifikasi NIB OSS</h3><p>${u&&u.nib?`NIB ${esc(u.nib)} · ${esc(u.nibFile)} · <b>Menunggu verifikasi</b>`:'Akun demo: belum ada dokumen NIB.'}</p></div>`)};
+
+/* ===== UNGGAH DOKUMEN ===== */
+const lib=src=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+async function readDoc(f){const ext=f.name.split('.').pop().toLowerCase();
+if(ext==='txt')return f.text();
+if(ext==='docx'){await lib(CDN+'mammoth/1.6.0/mammoth.browser.min.js');return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+if(ext==='pdf'){await lib(CDN+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';
+for(let i=1;i<=doc.numPages;i++)out+=(await (await doc.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n';return out}
+throw new Error('format')}
+const input=document.getElementById('scanInput');
+input.insertAdjacentHTML('beforebegin','<label class="up">📄 Unggah kontrak atau lowongan (PDF, DOCX, TXT)<input type="file" id="docFile" accept=".pdf,.docx,.txt"></label>');
+document.getElementById('docFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;scanRun++;input.value='';document.getElementById('scanResult').classList.remove('active');showToast('📄 Membaca dokumen...');
+try{const t=(await readDoc(f)).trim();if(!t)return showToast('⚠️ Teks tidak terbaca. PDF hasil foto/pindaian belum didukung');
+input.value=t;if(/kontrak|perjanjian|pkwt/i.test(f.name+' '+t))document.getElementById('scanType').value='contract';showToast('✅ Dokumen terbaca, klik Analisis Sekarang')}
+catch(err){showToast('⚠️ Dokumen gagal dibaca. Coba file lain atau tempel teksnya')}e.target.value=''};
+
+/* ===== PROSES ANALISIS ===== */
+let scanRun=0;
+const scan0=runScan,ex0=loadExample;
+loadExample=t=>{scanRun++;ex0(t)};
+runScan=async()=>{if(!input.value.trim())return scan0();const id=++scanRun,el=document.getElementById('scanResult');
+const steps=['Membaca dan merapikan teks','Mencari pola penipuan dan klausul berisiko','Memeriksa entitas di Knowledge Graph','Menghitung skor risiko','Menyusun rekomendasi'];
+el.innerHTML=`<div class="widget" aria-live="polite"><h3>🔍 Sedang menganalisis...</h3><ol class="proc">${steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'nearest'});
+for(const li of el.querySelectorAll('li')){li.className='run';await new Promise(r=>setTimeout(r,900));if(id!==scanRun)return;li.className='ok'}
+scan0();el.scrollIntoView({behavior:'smooth'})};
+
+/* ===== PUSAT EDUKASI ===== */
+const POINTS=[
+['Gaji jauh di atas wajar','Seleksi instan atau langsung diterima','Diminta membayar biaya apa pun','Kontak hanya lewat nomor atau akun pribadi','Perusahaan tidak terdaftar resmi','Didesak dengan kata “segera” atau “kuota terbatas”','Janji pekerjaan tanpa syarat'],
+['Penalti pengunduran diri yang berlebihan','Ijazah atau dokumen asli ditahan','Lembur tanpa kompensasi','Upah dipotong sepihak','Larangan berserikat'],
+['Lapor Menaker: lapormenaker.kemnaker.go.id','Call center Kemnaker: 1500-630','Polisi, untuk dugaan penipuan: 110','Siapkan bukti chat, iklan, dan transfer'],
+['Upah minimum','Jam kerja yang wajar dan upah lembur','Jaminan sosial (BPJS)','Kebebasan berserikat','Perlindungan dari diskriminasi','Dasar hukum: UU 13/2003 beserta perubahannya, termasuk UU 6/2023'],
+['Cek badan hukum di ahu.go.id','Cek NIB di oss.go.id','Cocokkan nama dan alamat kantor','Pastikan email memakai domain resmi'],
+['Jangan transfer uang','Jangan serahkan dokumen asli','Verifikasi alamat kantor','Minta kontrak tertulis sebelum bekerja'],
+['Baca semua pasal','Pahami hak dan kewajiban','Periksa klausul penalti','Minta salinan kontrak','Jangan tanda tangan sebelum paham'],
+['Pekerja berhak bergabung dengan serikat','Perusahaan tidak boleh melarang atau menghalangi','Serikat dapat mendampingi saat ada perselisihan']];
+const edu=document.getElementById('eduGrid');
+document.querySelector('#page-learn .section-head').outerHTML=`<div class="banner mag"><div><h2>Baca yang kecil, sebelum kamu rugi besar</h2><p>Kenali jebakan di lowongan dan kontrak lewat panduan singkat dan latihan.</p><button class="btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Uji kewaspadaanmu</button> <button class="btn ghost" onclick="go('lapor')">Laporkan masalah</button></div>
+<div class="paper" aria-label="Contoh kontrak bermasalah"><b>PERJANJIAN KERJA</b><p>Pasal 4. <mark>Penalti Rp10 juta</mark> bila mengundurkan diri.</p><em>Berlebihan</em><p>Pasal 5. <mark>Ijazah asli ditahan</mark> selama bekerja.</p><em>Jangan serahkan</em><p>Pasal 6. <mark>Lembur tidak dibayar</mark>.</p><em>Hakmu dilanggar</em></div></div>`;
+edu.className='bento';
+const TONE=['#e5293e','#2f55f5','#0a8f63','#6d3fe0','#0878b5','#c2620a','#08103a','#c02675'];
+edu.innerHTML=EDU.map((e,i)=>`<button style="--c:${TONE[i]}" onclick="topic(${i})"><span class="art">${e.icon}</span><strong>${e.title}</strong><small>${POINTS[i].length} poin penting · Baca</small></button>`).join('');
+function topic(i){document.getElementById('modalHead').innerHTML=`<h2 style="color:${TONE[i]}">${EDU[i].icon} ${EDU[i].title}</h2><button class="modal-close" onclick="closeModal()" aria-label="Tutup">✕</button>`;
+document.getElementById('modalBody').innerHTML=`<ul class="checks">${POINTS[i].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.getElementById('modalFoot').innerHTML=`<button class="btn btn-primary" onclick="closeModal();go('${i===2?'lapor':'scan'}')">${i===2?'Buat laporan':'Periksa lowongan atau kontrak'}</button>`;
+document.getElementById('modalOverlay').classList.add('active')}
+
+/* ===== LATIHAN ===== */
+const Q=[['Selamat! Anda diterima. Transfer Rp250.000 untuk seragam hari ini.',true,'Perekrut yang sah tidak meminta uang dari pelamar.'],
+['Undangan interview dari email resmi perusahaan, di alamat kantornya, tanpa biaya.',false,'Tandanya wajar. Tetap cocokkan alamat dan domain emailnya.'],
+['Kerja like dan follow, komisi besar. Isi deposit dulu untuk tugas berikutnya.',true,'Deposit tugas adalah modus penipuan.']];
+let qi=0,score=0;
+edu.insertAdjacentHTML('afterend','<section class="quiz" id="quiz" aria-live="polite"></section>');
+function ask(){const el=document.getElementById('quiz');
+if(qi===Q.length){el.innerHTML=`<h3>Skormu ${score} dari ${Q.length}</h3><p>Kalau ragu, periksa dulu sebelum mengirim uang atau data.</p><button class="btn btn-primary" onclick="qi=score=0;ask()">Ulangi latihan</button>`;return}
+el.innerHTML=`<h3>Aman atau penipuan?</h3><p>Pesan ${qi+1} dari ${Q.length}</p><div class="bubble">${Q[qi][0]}</div><div id="ans"><button class="btn btn-outline" onclick="answer(false)">✅ Terlihat wajar</button> <button class="btn btn-danger" onclick="answer(true)">🚨 Penipuan</button></div>`}
+function answer(v){const ok=v===Q[qi][1];if(ok)score++;document.getElementById('ans').innerHTML=`<p class="${ok?'yes':'nope'}"><b>${ok?'Tepat.':'Kurang tepat.'}</b> ${Q[qi][2]}</p><button class="btn btn-primary" onclick="qi++;ask()">Lanjut</button>`}
+ask();
+
+/* ===== KANAL LAPORAN ===== */
+let reports=load('reports',[]);
+const KINDS=['Pelanggaran norma ketenagakerjaan','Kecelakaan atau penyakit akibat kerja','Perselisihan hubungan industrial','Pungli atau gratifikasi','Lowongan atau penipuan kerja'];
+const rp=document.getElementById('page-lapor');
+function renderLapor(company=''){const mine=reports.filter(r=>r.owner==='*'||r.owner===(me?me.email:''));
+rp.innerHTML=`<div class="banner"><div><h2>Ada masalah di tempat kerja?</h2><p>Susun laporanmu di sini, lalu dapatkan Perlindungan dan Penyelesaian.</p></div></div>
+<div class="two-col"><div><form class="widget" onsubmit="kirim(event)"><h3>📝 Buat laporan</h3>
+<div class="kinds">${KINDS.map((k,i)=>`<label><input type="radio" name="kind" value="${k}" ${i?'':'checked'}> ${k}</label>`).join('')}</div>
+<input class="f" name="company" placeholder="Nama perusahaan atau perekrut" value="${esc(company)}" required>
+<input class="f" name="city" placeholder="Kota atau kabupaten" required>
+<textarea class="f" name="story" rows="6" minlength="30" placeholder="Ceritakan kronologinya: apa yang terjadi, kapan, dan di mana (min. 30 karakter)" required></textarea>
+<label class="up">📄 Bukti pendukung (opsional)<input type="file" name="proof" accept="image/*,.pdf"></label>
+<p style="margin-bottom:14px"><label><input type="checkbox" name="anon"> Sembunyikan nama saya di teks laporan</label></p>
+<button class="btn btn-primary">Simpan laporan</button></form>
+<div class="widget"><h3>📋 Progres laporan (${mine.length})</h3><p>Perbarui tahap sesuai kabar yang Anda terima dari kanal resmi.</p>${mine.map(r=>`<div style="border-top:1px solid var(--line);padding:14px 0"><strong>${r.no}</strong><p>${r.kind} · ${esc(r.company)} · ${r.date}</p>${progres(r)}<button class="btn btn-outline btn-sm" onclick="salin('${r.no}')">Salin teks laporan</button></div>`).join('')||'<p>Belum ada laporan.</p>'}</div></div>
+<aside><div class="widget"><h3>📞 Kanal resmi</h3>
+<a class="hot" href="https://lapormenaker.kemnaker.go.id" target="_blank" rel="noopener"><b>Lapor Menaker</b>lapormenaker.kemnaker.go.id</a>
+<a class="hot" href="tel:1500630"><b>1500-630</b>Call center Kemnaker</a>
+<a class="hot" href="tel:110"><b>110</b>Polisi, untuk dugaan penipuan</a></div></aside></div>`}
+function kirim(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+const r={no:'JK-'+Date.now().toString().slice(-8),owner:me?me.email:'',kind:d.kind,company:d.company,city:d.city,story:d.story,proof:d.proof.name||'',nama:d.anon||!me?'(dirahasiakan)':me.nama,date:now(),sent:false};
+reports.unshift(r);save('reports',reports);renderLapor();showToast('✅ Laporan '+r.no+' tersimpan. Teruskan ke kanal resmi')}
+function salin(no){const r=reports.find(x=>x.no===no),t=`${r.kind}\nPerusahaan: ${r.company}\nLokasi: ${r.city}\nPelapor: ${r.nama}\nKronologi: ${r.story}${r.proof?'\nBukti (lampirkan sendiri): '+r.proof:''}`;
+navigator.clipboard?.writeText(t).then(()=>showToast('✅ Teks disalin'),()=>prompt('Salin teks ini:',t))??prompt('Salin teks ini:',t)}
+function tandai(no){reports.find(x=>x.no===no).sent=true;save('reports',reports);renderLapor()}
+const go0=go;
+go=pg=>{go0(pg);if(pg==='lapor')renderLapor()};
+reportJob=()=>{const j=JOBS.find(x=>x.id===openId),open=document.getElementById('modalOverlay').classList.contains('active');closeModal();go('lapor');if(open&&j)renderLapor(j.company)};
+
+/* ===== MENU AKUN & KELUAR ===== */
+const menu=document.createElement('div');menu.className='menu';menu.hidden=true;document.body.appendChild(menu);
+const roleName=()=>me.role==='seeker'?'Pencari kerja':'Pemberi kerja';
+acct=()=>{const b=document.getElementById('acct');menu.hidden=true;b.className='acct'+(me?' in':'');
+b.innerHTML=me?`<span class="av">${esc(me.nama[0].toUpperCase())}</span>${esc(me.nama.split(' ')[0])} ▾`:'Masuk / Daftar';
+b.setAttribute('aria-expanded','false');
+b.onclick=e=>{if(!me)return auth(false);e.stopPropagation();menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',!menu.hidden);
+menu.innerHTML=`<div class="who"><span class="av">${esc(me.nama[0].toUpperCase())}</span><div><b>${esc(me.nama)}</b><small>${esc(me.email)}</small><small>${roleName()}</small></div></div>
+<button onclick="go('akun');dash()">📊 ${me.role==='seeker'?'Lamaran saya':'Dasbor perusahaan'}</button>${me.role==='seeker'?`<button onclick="go('saved')">🔖 Tersimpan</button>`:''}<button class="out" onclick="logout()">Keluar dari akun</button>`}};
+document.addEventListener('click',()=>{menu.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true});
+logout=()=>{menu.hidden=true;document.getElementById('modalHead').innerHTML='<h2>Keluar dari akun?</h2>';
+document.getElementById('modalBody').innerHTML=`<p>Anda masuk sebagai <b>${esc(me.nama)}</b>. Data lamaran dan lowongan tetap tersimpan di browser ini.</p>`;
+document.getElementById('modalFoot').innerHTML='<button class="btn btn-outline" onclick="closeModal()">Batal</button><button class="btn btn-danger" onclick="keluar()">Ya, keluar</button>';
+document.getElementById('modalOverlay').classList.add('active')};
+function keluar(){me=null;save('me',null);closeModal();document.getElementById('page-akun').innerHTML='';acct();go('home');showToast('✅ Anda sudah keluar')}
+
+/* ===== PROGRES TINDAK LANJUT LAPORAN ===== */
+const RSTEP=['Laporan dibuat','Diteruskan ke kanal resmi','Verifikasi berkas','Klarifikasi pelapor','Pemeriksaan atau mediasi','Tindak lanjut','Selesai'];
+if(load('reports',null)===null){reports=[{no:'JK-CONTOH',owner:'*',kind:'Perselisihan hubungan industrial',company:'PT Contoh Fiktif',city:'Madiun',story:'Contoh laporan untuk demonstrasi.',proof:'',nama:'(contoh)',date:now(),stage:3,log:[{s:3,d:now(),n:'Contoh: pelapor diminta melengkapi slip gaji.'}]}];save('reports',reports)}
+const rstage=r=>r.stage??(r.sent?1:0);
+function progres(r){const st=rstage(r),end=st===RSTEP.length-1;
+return `<ol class="track v">${RSTEP.map((n,i)=>`<li class="${i<st||(end&&i===st)?'done':i===st?'now':''}">${n}</li>`).join('')}</ol>
+<div class="log">${[...(r.log||[])].reverse().map(l=>`<div><b>${l.d}</b> · ${RSTEP[l.s]}${l.n?': '+esc(l.n):''}</div>`).join('')}<div><b>${r.date}</b> · Laporan dibuat</div></div>
+${end?'':`<input class="f" id="n-${r.no}" placeholder="Catatan, mis. nomor tiket atau kabar dari petugas" style="margin-top:12px"><button class="btn btn-primary btn-sm" onclick="maju('${r.no}')">Tandai: ${RSTEP[st+1]}</button> `}`}
+function maju(no){const r=reports.find(x=>x.no===no),n=document.getElementById('n-'+no).value.trim();r.stage=rstage(r)+1;(r.log=r.log||[]).push({s:r.stage,d:now(),n});save('reports',reports);renderLapor();showToast('✅ Progres: '+RSTEP[r.stage])}
+
+/* ===== LAPORAN DILIPAT ===== */
+let buka=null;
+const lapor0=renderLapor;
+renderLapor=(company='')=>{lapor0(company);const list=document.getElementById('page-lapor').querySelectorAll('.widget')[1];
+[...list.children].filter(c=>c.tagName==='DIV').forEach(old=>{const r=reports.find(x=>x.no===old.querySelector('strong').textContent);if(!r)return;
+const d=document.createElement('details');d.className='rep';d.open=r.no===buka;
+d.innerHTML=`<summary><div><b>${r.no}</b><small>${esc(r.company)} · ${r.date}</small></div><em>${RSTEP[rstage(r)]}</em></summary><section></section>`;
+old.querySelector('strong').remove();old.querySelector('p').textContent=r.kind;d.lastChild.append(...old.childNodes);old.replaceWith(d);
+d.querySelector('summary').onclick=()=>{buka=d.open?null:r.no;if(!d.open)list.querySelectorAll('details').forEach(x=>{if(x!==d)x.open=false})}})};
+
+acct();renderHome();renderJobs('allJobList');
+document.getElementById('jobsCount').textContent=`${JOBS.length} lowongan`;
+icons(document.body);
+new MutationObserver(m=>m.forEach(x=>icons(x.target))).observe(document.body,{childList:true,subtree:true});
+</script>
+
+</body>
+</html>
